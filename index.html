@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>ติวเข้มภาคตัดกรวย: วงกลม &amp; วงรี (ครบ 14 หน้า • 29 โจทย์)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #17233d;
+      --border: #243352;
+      --border-soft: #1d2a45;
+      --fg: #eef2ff;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-fg: #ffffff;
+      --circle: #38bdf8;
+      --ellipse: #34d399;
+      --accent: #a78bfa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f43f5e;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #dbe3ef;
+      --border-soft: #e6ecf5;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-fg: #ffffff;
+      --circle: #0284c7;
+      --ellipse: #059669;
+      --accent: #7c3aed;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #e11d48;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Sarabun", "Noto Sans Thai", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-primary { background: rgba(59,130,246,.14); border-color: rgba(59,130,246,.35); color: var(--primary); }
+    .badge-circle  { background: rgba(56,189,248,.14); border-color: rgba(56,189,248,.35); color: var(--circle); }
+    .badge-ellipse { background: rgba(52,211,153,.14); border-color: rgba(52,211,153,.35); color: var(--ellipse); }
+    .badge-neutral { background: var(--surface-2); border-color: var(--border); color: var(--muted); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 14px;
+      min-width: 185px;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--circle), var(--success));
+      transition: width 0.3s ease;
+    }
+
+    .progress-num {
+      font-weight: 700;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .icon-btn:hover { border-color: var(--primary); }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-top: 14px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-2);
+      color: var(--fg);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stack > * + * { margin-top: 18px; }
+    .stack-sm > * + * { margin-top: 12px; }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .callout-title { font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .callout-primary { background: rgba(59,130,246,.11); border-color: rgba(59,130,246,.32); }
+    .callout-primary .callout-title { color: var(--primary); }
+    .callout-success { background: rgba(34,197,94,.11); border-color: rgba(34,197,94,.34); }
+    .callout-success .callout-title { color: var(--success); }
+    .callout-warning { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.36); }
+    .callout-warning .callout-title { color: var(--warning); }
+    .callout-error   { background: rgba(244,63,94,.11); border-color: rgba(244,63,94,.34); }
+    .callout-error .callout-title { color: var(--error); }
+    .callout-ellipse { background: rgba(52,211,153,.11); border-color: rgba(52,211,153,.34); }
+    .callout-ellipse .callout-title { color: var(--ellipse); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft-primary { background: rgba(59,130,246,.13); border-color: rgba(59,130,246,.35); color: var(--primary); }
+    .btn-soft-warning { background: rgba(245,158,11,.13); border-color: rgba(245,158,11,.36); color: var(--warning); }
+    .btn-soft-success { background: rgba(34,197,94,.13); border-color: rgba(34,197,94,.36); color: var(--success); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-theory-circle { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; align-items: center; }
+    .grid-lab { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-theory-circle, .grid-lab { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    tbody td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Diagram boxes */
+    .diagram-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .ecc-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Math Formatting */
+    .math-eq {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+    .mono {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.26em 0.1em;
+      text-align: center;
+    }
+    .frac > span:last-child {
+      padding: 0.1em 0.26em 0;
+      text-align: center;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+    .sqrt-sign {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 0 0.2em 0 0.12em;
+      line-height: 1.25;
+    }
+
+    /* Graph Lab */
+    .canvas-shell {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .canvas-ratio {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 280px;
+    }
+    #conic-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .panel-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .slider-group { margin-bottom: 12px; }
+    .slider-group:last-child { margin-bottom: 0; }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .slider-header span:first-child { color: var(--muted); }
+    .slider-header span:last-child { font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .preset-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .preset-strip::-webkit-scrollbar { display: none; }
+
+    .mini-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+    .mini-stat-lbl { font-size: 11.5px; color: var(--muted); }
+    .mini-stat-val { font-size: 15px; font-weight: 700; }
+
+    .kv-list {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 13px;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 3px 0;
+    }
+    .kv-row span:first-child { color: var(--muted); }
+    .kv-row span:last-child { font-weight: 600; text-align: right; font-family: ui-monospace, Consolas, monospace; }
+
+    /* Practice Toolbar & Cards */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .filter-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: border-color 0.2s;
+    }
+    .problem-card.done { border-color: var(--success); }
+
+    .problem-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .problem-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .problem-prompt { font-size: 15.5px; margin-bottom: 12px; }
+    .problem-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .problem-actions .push-right { margin-left: auto; }
+
+    .solution-box {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+    }
+    .solution-box ol { margin: 0; padding-left: 20px; }
+    .solution-box li { margin-bottom: 6px; }
+    .solution-ans {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    /* Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .quiz-grid { grid-template-columns: 1fr; } }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--fg);
+      font-size: 14.5px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-opt.is-correct { background: rgba(34,197,94,.14); border-color: var(--success); font-weight: 700; }
+    .quiz-opt.is-wrong   { background: rgba(244,63,94,.14); border-color: var(--error); }
+    .quiz-opt.is-dim     { opacity: 0.52; }
+
+    /* Inputs */
+    .field-lbl { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .num-input, .select-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--fg);
+      font-size: 14px;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .select-input { font-family: inherit; width: auto; cursor: pointer; }
+    .num-input:focus, .select-input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+    .search-input {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--fg);
+      font-size: 13px;
+      font-family: inherit;
+      min-width: 180px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(59,130,246,.18);
+      color: var(--primary);
+      border: 1px solid rgba(59,130,246,.4);
+    }
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      transition: all 0.2s ease;
+    }
+    .step-row.is-active {
+      border-color: var(--primary);
+      background: rgba(59,130,246,.10);
+    }
+    .step-row.is-locked {
+      opacity: 0.35;
+      filter: blur(2.5px);
+      user-select: none;
+    }
+    .formula-banner {
+      background: var(--surface-2);
+      border: 1.5px dashed var(--primary);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    /* Mobile Touch Polish */
+    .tabs, .filter-strip, .preset-strip, .table-wrap { -webkit-overflow-scrolling: touch; }
+    #conic-canvas { touch-action: pan-y; }
+
+    @media (max-width: 560px) {
+      body { font-size: 14.5px; }
+      .container { padding: 12px 10px 44px; }
+      .hero { padding: 14px 14px 12px; border-radius: 16px; }
+      .card { padding: 15px 14px; border-radius: 14px; }
+      .problem-card { padding: 13px 13px; }
+      .hero-right { width: 100%; justify-content: space-between; }
+      .progress-card { flex: 1; min-width: 0; }
+      .btn, .tab-btn, .quiz-opt { min-height: 40px; }
+      .search-input { width: 100%; min-width: 0; }
+      .problem-actions .push-right { margin-left: 0; }
+      .formula-banner { font-size: 14.5px; padding: 10px 10px; }
+      input[type="range"] { height: 28px; }
+      .canvas-ratio { min-height: 250px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .tabs, .icon-btn, .btn, #panel-lab, #panel-quiz, #panel-solver { display: none !important; }
+      .card, .hero { box-shadow: none; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ================= HEADER ================= -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-badges">
+            <span class="badge badge-primary">ภาคตัดกรวย ม.ปลาย</span>
+            <span class="badge badge-neutral">โฟลเดอร์ test math • หน้า 18–31 (14 รูป)</span>
+          </div>
+          <h1>ติวเข้ม วงกลม &amp; วงรี</h1>
+          <p class="subtitle">สรุปสูตรและจุดออกสอบครบทุกหน้า • ห้องทดลองกราฟสด • โจทย์พร้อมวิธีลัด 29 ข้อ • ควิซจำลองสอบ</p>
+        </div>
+
+        <div class="hero-right">
+          <div class="progress-card">
+            <div class="progress-label">ความคืบหน้าฝึกทำโจทย์</div>
+            <div class="progress-row">
+              <div class="bar-track"><div id="mastery-bar" class="bar-fill" style="width:0%"></div></div>
+              <span id="mastery-text" class="progress-num">0 / 29</span>
+            </div>
+          </div>
+          <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()" title="สลับโหมดสว่าง / มืด">
+            ☀️ โหมดสว่าง
+          </button>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="หมวดหมู่หลัก">
+        <button class="tab-btn active" data-tab="theory">📖 สรุปสูตร &amp; แผนภาพ</button>
+        <button class="tab-btn" data-tab="shortcuts">⚡ รวมวิธีลัด (7 เทคนิค)</button>
+        <button class="tab-btn" data-tab="lab">🎛️ ห้องทดลองกราฟ</button>
+        <button class="tab-btn" data-tab="practice">✏️ โจทย์ในชีต (29 ข้อ)</button>
+        <button class="tab-btn" data-tab="quiz">🎯 มินิควิซ (12 ข้อ)</button>
+        <button class="tab-btn" data-tab="solver">🧮 ตรวจสมการเอง</button>
+      </nav>
+    </header>
+
+    <!-- ================= TAB 1: THEORY ================= -->
+    <main id="panel-theory" class="tab-panel stack">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn" onclick="scrollToEl('sec-circle')">บทที่ 1: วงกลม (หน้า 18–23)</button>
+        <button class="btn" onclick="scrollToEl('sec-ellipse')">บทที่ 2: วงรี (หน้า 24–31)</button>
+        <button class="btn" onclick="scrollToEl('sec-traps')">จุดระวัง &amp; สูตรลัดออกสอบ</button>
+        <button class="btn" onclick="window.print()" style="margin-left:auto;">🖨️ พิมพ์สรุปสูตร</button>
+      </div>
+
+      <!-- CIRCLE -->
+      <article id="sec-circle" class="card stack-sm">
+        <div class="card-head">
+          <div>
+            <div class="kicker" style="color:var(--circle);">บทที่ 1 • หน้า 18–23</div>
+            <h2>วงกลม (Circle)</h2>
+          </div>
+          <button class="btn btn-soft-primary" onclick="openLabPreset('circle', 2, 3, 2, 2, 'วงกลมตัวอย่าง (x−2)² + (y−3)² = 4')">
+            ลองหมุนกราฟวงกลม &rarr;
+          </button>
+        </div>
+
+        <div class="grid-theory-circle">
+          <div class="stack-sm">
+            <p style="margin:0;">
+              <strong>นิยาม:</strong> เซตของจุดทุกจุดบนระนาบที่อยู่ห่างจากจุดคงที่จุดหนึ่งเป็นระยะทางเท่ากัน
+              โดยจุดคงที่คือ <strong>จุดศูนย์กลาง (h, k)</strong> และระยะห่างคงที่คือ <strong>รัศมี r</strong>
+            </p>
+            <div class="callout callout-primary">
+              <div class="callout-title">หัวใจของการสร้างสมการวงกลม ("ประกอบร่าง")</div>
+              รู้แค่ <strong>2 อย่าง</strong> ก็เขียนสมการได้ทันที: <strong>1) จุดศูนย์กลาง (h, k)</strong> และ <strong>2) รัศมี r</strong>
+            </div>
+            <div class="callout callout-warning">
+              <div class="callout-title">สูตรลัดรูปทั่วไป (ต้องทำหน้า x² กับ y² เป็น 1 ก่อนเสมอ!)</div>
+              <div>1. ถ้ามีเลขหน้า <span class="mono">x²</span> และ <span class="mono">y²</span> (เช่น <span class="mono">2x² + 2y²</span> หรือ <span class="mono">4x² + 4y²</span>) ให้<strong>หารทั้งสมการ</strong>ก่อน</div>
+              <div>2. <strong>ศูนย์กลาง (h, k)</strong> = เอาเลขหน้า <span class="mono">x</span> และ <span class="mono">y</span> มา <strong>กลับเครื่องหมายแล้วหาร 2</strong></div>
+              <div>3. <strong>รัศมี r</strong> = <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">h<sup>2</sup> + k<sup>2</sup> &minus; F</span></span> (คิดเลขไวกว่า <span class="frac"><span><span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">D<sup>2</sup> + E<sup>2</sup> &minus; 4F</span></span></span><span>2</span></span>)</div>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 220 190" style="width:100%;max-width:225px;height:auto;" role="img" aria-label="แผนภาพวงกลม">
+              <line x1="20" y1="150" x2="205" y2="150" stroke="var(--muted)" stroke-width="1.2" opacity="0.55"/>
+              <line x1="45" y1="175" x2="45" y2="15" stroke="var(--muted)" stroke-width="1.2" opacity="0.55"/>
+              <text x="206" y="154" fill="var(--muted)" font-size="12">x</text>
+              <text x="41" y="13" fill="var(--muted)" font-size="12">y</text>
+              <line x1="125" y1="88" x2="125" y2="150" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1" opacity="0.65"/>
+              <line x1="45" y1="88" x2="125" y2="88" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1" opacity="0.65"/>
+              <circle cx="125" cy="88" r="56" fill="rgba(56,189,248,0.14)" stroke="var(--circle)" stroke-width="2.5"/>
+              <line x1="125" y1="88" x2="173" y2="60" stroke="var(--primary)" stroke-width="2.2"/>
+              <circle cx="125" cy="88" r="4" fill="var(--primary)"/>
+              <circle cx="173" cy="60" r="3.5" fill="var(--circle)"/>
+              <text x="103" y="107" fill="var(--fg)" font-size="12" font-weight="700">C(h, k)</text>
+              <text x="148" y="67" fill="var(--primary)" font-size="13" font-weight="700">r</text>
+              <text x="176" y="54" fill="var(--fg)" font-size="12">P(x, y)</text>
+            </svg>
+            <span style="font-size:12px;color:var(--muted);margin-top:4px;">ระยะ CP = r คงที่ทุกจุดบนเส้นรอบวง</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รูปแบบสมการวงกลม</th>
+                <th>จุดศูนย์กลาง</th>
+                <th>รัศมี (r)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="math-eq"><strong>x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup></strong></td>
+                <td class="math-eq">(0, 0)</td>
+                <td class="math-eq">r</td>
+              </tr>
+              <tr>
+                <td class="math-eq"><strong>(x &minus; h)<sup>2</sup> + (y &minus; k)<sup>2</sup> = r<sup>2</sup></strong></td>
+                <td class="math-eq">(h, k)</td>
+                <td class="math-eq">r</td>
+              </tr>
+              <tr>
+                <td class="math-eq"><strong>x<sup>2</sup> + y<sup>2</sup> + Dx + Ey + F = 0</strong></td>
+                <td class="math-eq">(&minus;<span class="frac"><span>D</span><span>2</span></span>, &minus;<span class="frac"><span>E</span><span>2</span></span>)</td>
+                <td class="math-eq"><span class="frac"><span><span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">D<sup>2</sup> + E<sup>2</sup> &minus; 4F</span></span></span><span>2</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-3">
+          <div class="callout callout-success">
+            <div class="callout-title">D² + E² &minus; 4F &gt; 0</div>
+            กราฟที่ได้เป็น <strong>วงกลม</strong>
+          </div>
+          <div class="callout callout-warning">
+            <div class="callout-title">D² + E² &minus; 4F = 0</div>
+            กราฟที่ได้เป็น <strong>จุดวงกลม (1 จุด)</strong>
+          </div>
+          <div class="callout callout-error">
+            <div class="callout-title">D² + E² &minus; 4F &lt; 0</div>
+            <strong>ไม่เกิดกราฟ</strong> ในระบบจำนวนจริง
+          </div>
+        </div>
+      </article>
+
+      <!-- ELLIPSE -->
+      <article id="sec-ellipse" class="card stack-sm">
+        <div class="card-head">
+          <div>
+            <div class="kicker" style="color:var(--ellipse);">บทที่ 2 • หน้า 24–31</div>
+            <h2>วงรี (Ellipse)</h2>
+          </div>
+          <button class="btn btn-soft-primary" onclick="openLabPreset('ellipse', 0, 0, 5, 3, 'วงรีแนวนอน a=5, b=3, c=4')">
+            ลองหมุนกราฟวงรี &rarr;
+          </button>
+        </div>
+
+        <div class="grid-2" style="align-items:center;">
+          <div class="stack-sm">
+            <p style="margin:0;">
+              <strong>นิยาม:</strong> เซตของจุดทั้งหมดบนระนาบซึ่ง <strong>ผลบวกของระยะทางจากจุดใดๆ ไปยังโฟกัสทั้งสอง (F, F&prime;) มีค่าคงตัวเสมอ</strong> โดยค่าคงตัวนั้นเท่ากับ <strong>2a</strong> (ความยาวแกนเอก)
+            </p>
+            <div class="callout callout-ellipse">
+              <div class="callout-title">3 กฎทองจำง่าย ไม่มีวันสลับแนวนอน–แนวตั้ง</div>
+              <ul style="margin:4px 0 0;padding-left:18px;">
+                <li><strong>ตัวหารตัวไหนใหญ่กว่า = a² เสมอ!</strong> (ใหญ่ใต้ x &rarr; แนวนอน | ใหญ่ใต้ y &rarr; แนวตั้ง)</li>
+                <li><strong>a ยาวที่สุดเสมอ:</strong> <strong class="math-eq">a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup></strong> หรือ <strong class="math-eq">c<sup>2</sup> = a<sup>2</sup> &minus; b<sup>2</sup></strong></li>
+                <li><strong>จุดยอด (V) และ โฟกัส (F)</strong> อยู่บนแกนเอกเดียวกันเสมอ</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 300 185" style="width:100%;max-width:310px;height:auto;" role="img" aria-label="แผนภาพส่วนประกอบวงรี">
+              <line x1="18" y1="95" x2="282" y2="95" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="150" y1="18" x2="150" y2="172" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <ellipse cx="150" cy="95" rx="112" ry="62" fill="rgba(52,211,153,0.13)" stroke="var(--ellipse)" stroke-width="2.5"/>
+              <line x1="230" y1="52" x2="230" y2="138" stroke="var(--warning)" stroke-width="2.2" stroke-dasharray="3 2"/>
+              <line x1="70" y1="95" x2="188" y2="37" stroke="var(--primary)" stroke-width="1.8"/>
+              <line x1="230" y1="95" x2="188" y2="37" stroke="var(--primary)" stroke-width="1.8"/>
+              <circle cx="150" cy="95" r="3.5" fill="var(--fg)"/>
+              <circle cx="38" cy="95" r="4" fill="var(--ellipse)"/>
+              <circle cx="262" cy="95" r="4" fill="var(--ellipse)"/>
+              <circle cx="70" cy="95" r="4" fill="var(--error)"/>
+              <circle cx="230" cy="95" r="4" fill="var(--error)"/>
+              <circle cx="150" cy="33" r="3.5" fill="var(--accent)"/>
+              <circle cx="150" cy="157" r="3.5" fill="var(--accent)"/>
+              <circle cx="188" cy="37" r="4" fill="var(--primary)"/>
+              <text x="14" y="88" fill="var(--ellipse)" font-size="12" font-weight="700">V&prime;</text>
+              <text x="267" y="88" fill="var(--ellipse)" font-size="12" font-weight="700">V</text>
+              <text x="64" y="113" fill="var(--error)" font-size="12" font-weight="700">F&prime;</text>
+              <text x="234" y="113" fill="var(--error)" font-size="12" font-weight="700">F</text>
+              <text x="135" y="26" fill="var(--accent)" font-size="12" font-weight="700">B</text>
+              <text x="132" y="173" fill="var(--accent)" font-size="12" font-weight="700">B&prime;</text>
+              <text x="184" y="28" fill="var(--primary)" font-size="12" font-weight="600">P(x,y)</text>
+              <text x="155" y="111" fill="var(--fg)" font-size="12">C(h,k)</text>
+              <text x="234" y="65" fill="var(--warning)" font-size="12" font-weight="700">LR</text>
+            </svg>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+              <strong>V, V&prime;</strong> จุดยอด • <strong>F, F&prime;</strong> โฟกัส • <strong>B, B&prime;</strong> ปลายแกนโท • <strong>LR</strong> ลาตัสเรกตัม
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ส่วนประกอบ</th>
+                <th style="color:var(--circle);">กรณีที่ 1: แนวนอน (แกนเอก // แกน x)</th>
+                <th style="color:var(--ellipse);">กรณีที่ 2: แนวตั้ง (แกนเอก // แกน y)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>สมการมาตรฐาน</strong></td>
+                <td class="math-eq"><span class="frac"><span>(x &minus; h)<sup>2</sup></span><span>a<sup>2</sup></span></span> + <span class="frac"><span>(y &minus; k)<sup>2</sup></span><span>b<sup>2</sup></span></span> = 1</td>
+                <td class="math-eq"><span class="frac"><span>(y &minus; k)<sup>2</sup></span><span>a<sup>2</sup></span></span> + <span class="frac"><span>(x &minus; h)<sup>2</sup></span><span>b<sup>2</sup></span></span> = 1</td>
+              </tr>
+              <tr><td><strong>จุดศูนย์กลาง</strong></td><td class="math-eq">(h, k)</td><td class="math-eq">(h, k)</td></tr>
+              <tr><td><strong>จุดยอด (V, V&prime;)</strong></td><td class="math-eq">(h &plusmn; a, k)</td><td class="math-eq">(h, k &plusmn; a)</td></tr>
+              <tr><td><strong>จุดโฟกัส (F, F&prime;)</strong></td><td class="math-eq">(h &plusmn; c, k)</td><td class="math-eq">(h, k &plusmn; c)</td></tr>
+              <tr><td><strong>จุดปลายแกนโท (B, B&prime;)</strong></td><td class="math-eq">(h, k &plusmn; b)</td><td class="math-eq">(h &plusmn; b, k)</td></tr>
+              <tr><td><strong>แกนเอก / ผลบวกคงตัว</strong></td><td class="math-eq" colspan="2">2a &nbsp;•&nbsp; ความยาวแกนโท = 2b &nbsp;•&nbsp; ความสัมพันธ์: <strong>c<sup>2</sup> = a<sup>2</sup> &minus; b<sup>2</sup></strong></td></tr>
+              <tr><td><strong>ลาตัสเรกตัม / ความเยื้อง (e)</strong></td><td class="math-eq" colspan="2">ลาตัสเรกตัม = <span class="frac"><span>2b<sup>2</sup></span><span>a</span></span> &nbsp;•&nbsp; ความเยื้องศูนย์กลาง <strong>e = <span class="frac"><span>c</span><span>a</span></span></strong> (0 &lt; e &lt; 1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="ecc-card">
+            <svg viewBox="0 0 110 56" style="width:94px;flex-shrink:0;" aria-hidden="true">
+              <ellipse cx="55" cy="28" rx="48" ry="12" fill="rgba(56,189,248,0.16)" stroke="var(--circle)" stroke-width="2"/>
+              <circle cx="14" cy="28" r="2.8" fill="var(--error)"/>
+              <circle cx="96" cy="28" r="2.8" fill="var(--error)"/>
+            </svg>
+            <div>
+              <strong>e มีค่ามาก (เช่น e = 0.95)</strong>
+              <div style="font-size:13px;color:var(--muted);">โฟกัสห่างกันมาก &rarr; วงรีจะ <strong>รีมาก (แบนยาว)</strong></div>
+            </div>
+          </div>
+          <div class="ecc-card">
+            <svg viewBox="0 0 110 56" style="width:94px;flex-shrink:0;" aria-hidden="true">
+              <ellipse cx="55" cy="28" rx="24" ry="22" fill="rgba(52,211,153,0.16)" stroke="var(--ellipse)" stroke-width="2"/>
+              <circle cx="52" cy="28" r="2.8" fill="var(--error)"/>
+              <circle cx="58" cy="28" r="2.8" fill="var(--error)"/>
+            </svg>
+            <div>
+              <strong>e มีค่าน้อย (เช่น e = 0.1)</strong>
+              <div style="font-size:13px;color:var(--muted);">โฟกัสชิดศูนย์กลาง &rarr; วงรีจะ <strong>รีน้อย (เกือบกลม)</strong></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TRAPS & SHORTCUTS -->
+      <article id="sec-traps" class="card stack-sm">
+        <h2>สูตรลัด &amp; จุดที่ข้อสอบชอบออกหลอก</h2>
+        <div class="grid-2">
+          <div class="callout callout-error">
+            <div class="callout-title">กับดัก #1: ลืมหารเลขหน้า x², y² (วงกลม)</div>
+            เจอ <span class="mono">4x² + 4y² &minus; 36x &minus; 24y + 8 = 0</span> ห้ามใช้ <span class="mono">D = &minus;36</span> ทันที! ต้องหาร 4 ก่อนได้ <span class="mono">x² + y² &minus; 9x &minus; 6y + 2 = 0</span>
+          </div>
+          <div class="callout callout-error">
+            <div class="callout-title">กับดัก #2: ลืมคูณตัวหน้าวงเล็บ (วงรี)</div>
+            เวลาเติมกำลังสองสมบูรณ์ใน <span class="mono">4(x² &minus; 12x + 36)</span> ค่าที่เพิ่มฝั่งซ้ายไม่ใช่ 36 แต่คือ <strong>4 &times; 36 = 144</strong> ต้องบวก 144 ฝั่งขวาด้วย!
+          </div>
+          <div class="callout callout-warning">
+            <div class="callout-title">สูตรลัดหาจุดศูนย์กลางวงรีรูปทั่วไป</div>
+            จาก <span class="mono">Ax² + Cy² + Dx + Ey + F = 0</span> จะได้ <strong class="math-eq">h = &minus;<span class="frac"><span>D</span><span>2A</span></span></strong> และ <strong class="math-eq">k = &minus;<span class="frac"><span>E</span><span>2C</span></span></strong> ทันที เอาไว้เช็กคำตอบได้แม่น 100%
+          </div>
+          <div class="callout callout-success">
+            <div class="callout-title">3 สเต็ป "ประกอบชิ้นส่วน" (หน้า 30)</div>
+            1) วาดรูปคร่าวๆ ดูว่า <strong>แนวนอนหรือแนวตั้ง</strong> &rarr; 2) หา <strong>(h, k), a, b</strong> &rarr; 3) แทนในสมการมาตรฐาน แล้วคูณไขว้/กระจายเป็นรูปทั่วไป
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ================= TAB 1.5: ALL SHORTCUTS EXPLAINED ================= -->
+    <section id="panel-shortcuts" class="tab-panel hidden stack">
+
+      <!-- Interactive Step-by-Step Shortcut Walkthrough -->
+      <article class="card stack-sm">
+        <div class="card-head">
+          <div>
+            <div class="kicker" style="color:var(--warning);">Interactive Walkthrough</div>
+            <h2>⚡ ลองกดดูวิธีลัดทีละขั้น (จากกรอบ "ลัด" ในชีตจริง)</h2>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="walk-tabs"></div>
+        </div>
+
+        <div id="walk-body" class="stack-sm"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:6px;">
+          <div style="display:flex;gap:8px;">
+            <button id="walk-prev" class="btn" onclick="stepWalk(-1)">&larr; ขั้นก่อนหน้า</button>
+            <button id="walk-next" class="btn btn-primary" onclick="stepWalk(1)">เปิดขั้นถัดไป &rarr;</button>
+          </div>
+          <button class="btn btn-soft-warning" onclick="revealAllWalk()">เปิดดูครบทุกขั้น</button>
+        </div>
+      </article>
+
+      <!-- CIRCLE SHORTCUTS (1-3) -->
+      <article class="card stack">
+        <div class="card-head">
+          <div>
+            <div class="kicker" style="color:var(--circle);">กลุ่มที่ 1 • วิธีลัดวงกลม (หน้า 18–23)</div>
+            <h2>3 วิธีลัดวงกลม: คิดในใจได้ใน 10 วินาที</h2>
+          </div>
+        </div>
+
+        <!-- Shortcut 1 -->
+        <div class="panel-box stack-sm">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:16px;color:var(--circle);">วิธีลัดที่ 1: หาศูนย์กลาง (h, k) และรัศมี r จากรูปทั่วไป (กรอบลัด หน้า 20–21)</strong>
+            <span class="badge badge-circle">ออกสอบบ่อยที่สุด</span>
+          </div>
+          <div class="formula-banner math-eq">
+            x<sup>2</sup> + y<sup>2</sup> + Dx + Ey + F = 0 &nbsp;&rArr;&nbsp;
+            h = &minus;<span class="frac"><span>D</span><span>2</span></span>, &nbsp;
+            k = &minus;<span class="frac"><span>E</span><span>2</span></span> &nbsp;|&nbsp;
+            r = <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">h<sup>2</sup> + k<sup>2</sup> &minus; F</span></span>
+            &nbsp;หรือ&nbsp;
+            <span class="frac"><span><span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">D<sup>2</sup> + E<sup>2</sup> &minus; 4F</span></span></span><span>2</span></span>
+          </div>
+          <div class="callout callout-error">
+            <div class="callout-title">กฎเหล็กขั้นที่ 0 (ห้ามลืมเด็ดขาด!)</div>
+            เช็กสัมประสิทธิ์หน้า <span class="mono">x²</span> และ <span class="mono">y²</span> ก่อนเสมอ! ถ้าไม่ใช่ 1 (เช่น <span class="mono">2x² + 2y²</span> หรือ <span class="mono">4x² + 4y²</span>) <strong>ต้องหารตลอดทั้งสมการให้เป็น 1 ก่อน</strong> แล้วค่อยใช้สูตรลัด
+          </div>
+          <div class="grid-2">
+            <div class="callout callout-primary">
+              <div class="callout-title">ทำไมสูตรนี้ถึงใช้ได้?</div>
+              เพราะเมื่อกระจาย <span class="math-eq">(x &minus; h)<sup>2</sup> + (y &minus; k)<sup>2</sup> = r<sup>2</sup></span> จะได้<br/>
+              <span class="math-eq">x<sup>2</sup> + y<sup>2</sup> <strong>&minus; 2h</strong>x <strong>&minus; 2k</strong>y + (<strong>h<sup>2</sup> + k<sup>2</sup> &minus; r<sup>2</sup></strong>) = 0</span><br/>
+              เทียบพจน์ต่อพจน์: D = &minus;2h &rArr; h = &minus;D/2 และ F = h<sup>2</sup> + k<sup>2</sup> &minus; r<sup>2</sup> &rArr; r<sup>2</sup> = h<sup>2</sup> + k<sup>2</sup> &minus; F!
+            </div>
+            <div class="callout callout-success">
+              <div class="callout-title">เลือกใช้สูตรรัศมีไหนดี?</div>
+              • ถ้า <strong>h, k เป็นจำนวนเต็ม</strong> (เช่น หน้า 20 ข้อ 1–2) &rarr; ใช้ <span class="math-eq"><strong>r = <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">h<sup>2</sup> + k<sup>2</sup> &minus; F</span></span></strong></span> คิดเลขในใจไวสุด!<br/>
+              • ถ้า <strong>h หรือ k เป็นเศษส่วน</strong> (เช่น หน้า 21 ข้อ 2 ได้ h = 9/2) &rarr; ใช้ <span class="math-eq"><strong><span class="frac"><span><span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">D<sup>2</sup> + E<sup>2</sup> &minus; 4F</span></span></span><span>2</span></span></strong></span> จะได้ไม่ต้องบวกเศษส่วนในรูท!
+            </div>
+          </div>
+        </div>
+
+        <!-- Shortcut 2 -->
+        <div class="panel-box stack-sm">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:16px;color:var(--circle);">วิธีลัดที่ 2: รู้จุดปลายเส้นผ่านศูนย์กลาง (x₁, y₁) และ (x₂, y₂) (หน้า 23 ข้อ 4.1)</strong>
+            <span class="badge badge-neutral">ไม่ต้องหาจุดกึ่งกลาง/รัศมี</span>
+          </div>
+          <div class="formula-banner math-eq">
+            (x &minus; x<sub>1</sub>)(x &minus; x<sub>2</sub>) + (y &minus; y<sub>1</sub>)(y &minus; y<sub>2</sub>) = 0
+          </div>
+          <p style="margin:0;font-size:14px;">
+            <strong>ทำไมถึงใช้ได้?</strong> เพราะจากเรขาคณิต <em>"มุมในครึ่งวงกลมเป็นมุมฉากเสมอ"</em> ดังนั้นเวกเตอร์จากจุด P(x, y) ไปยังปลายทั้งสองตั้งฉากกัน (ผลคูณเชิงสเกลาร์ = 0)
+          </p>
+          <div class="callout callout-success math-eq">
+            <div class="callout-title">เทียบกับหน้า 23 ข้อ 4.1: จุดปลาย (&minus;1, 2) และ (4, 5)</div>
+            แทนตรงๆ: (x + 1)(x &minus; 4) + (y &minus; 2)(y &minus; 5) = 0<br/>
+            กระจาย: (x<sup>2</sup> &minus; 3x &minus; 4) + (y<sup>2</sup> &minus; 7y + 10) = 0 &rArr; <strong>x<sup>2</sup> + y<sup>2</sup> &minus; 3x &minus; 7y + 6 = 0</strong> (จบใน 2 บรรทัด ไม่มีเศษส่วนเลย!)
+          </div>
+        </div>
+
+        <!-- Shortcut 3 -->
+        <div class="panel-box stack-sm">
+          <strong style="font-size:16px;color:var(--circle);">วิธีลัดที่ 3: แปลง (x &minus; h)² + (y &minus; k)² = r² เป็นรูปทั่วไปใน 1 บรรทัด (หน้า 22–23)</strong>
+          <div class="formula-banner math-eq">
+            D = &minus;2h &nbsp;|&nbsp; E = &minus;2k &nbsp;|&nbsp; F = h<sup>2</sup> + k<sup>2</sup> &minus; r<sup>2</sup>
+          </div>
+          <div class="callout callout-primary math-eq">
+            <div class="callout-title">ตัวอย่าง หน้า 23 ข้อ 51: ศูนย์กลาง (5, &minus;1), รัศมี r = 7</div>
+            • หน้า x: &minus;2(5) = <strong>&minus;10x</strong> &nbsp;|&nbsp; • หน้า y: &minus;2(&minus;1) = <strong>+2y</strong> &nbsp;|&nbsp; • ตัวท้าย F: 5<sup>2</sup> + (&minus;1)<sup>2</sup> &minus; 7<sup>2</sup> = 25 + 1 &minus; 49 = <strong>&minus;23</strong><br/>
+            ตอบทันที: <strong>x<sup>2</sup> + y<sup>2</sup> &minus; 10x + 2y &minus; 23 = 0</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- ELLIPSE SHORTCUTS (4-7) -->
+      <article class="card stack">
+        <div class="card-head">
+          <div>
+            <div class="kicker" style="color:var(--ellipse);">กลุ่มที่ 2 • วิธีลัดวงรี (หน้า 24–31)</div>
+            <h2>4 วิธีลัดวงรี: จัดรูปไว ดูแนวนอน–แนวตั้งใน 1 วินาที</h2>
+          </div>
+        </div>
+
+        <!-- Shortcut 4 -->
+        <div class="panel-box stack-sm">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:16px;color:var(--ellipse);">วิธีลัดที่ 4: แปลงรูปทั่วไปวงรี Ax² + Cy² + Dx + Ey + F = 0 เป็นรูปมาตรฐาน (กรอบลัด หน้า 29)</strong>
+            <span class="badge badge-ellipse">ลดพลาดลืมคูณหน้าวงเล็บ</span>
+          </div>
+          <div class="formula-banner math-eq">
+            ① h = &minus;<span class="frac"><span>D</span><span>2A</span></span>, &nbsp; k = &minus;<span class="frac"><span>E</span><span>2C</span></span>
+            &nbsp;&rarr;&nbsp;
+            ② K = Ah<sup>2</sup> + Ck<sup>2</sup> &minus; F
+            &nbsp;&rarr;&nbsp;
+            ③ <span class="frac"><span>(x &minus; h)<sup>2</sup></span><span>K / A</span></span> + <span class="frac"><span>(y &minus; k)<sup>2</sup></span><span>K / C</span></span> = 1
+          </div>
+          <p style="margin:0;font-size:14px;">
+            <strong>สังเกตความเหมือนกับวงกลม!</strong> วงกลมคือกรณีพิเศษที่ A = C = 1 สูตรจึงลดรูปเหลือ h = &minus;D/2, k = &minus;E/2, K = h² + k² &minus; F! แต่วงรีมี A &ne; C จึงแค่คูณ A, C ให้ตรงตัวแปรของมันเท่านั้นเอง จำสูตรเดียวใช้ได้ทั้ง 2 บท!
+          </p>
+          <div class="grid-2">
+            <div class="callout callout-ellipse math-eq">
+              <div class="callout-title">หน้า 29 ข้อ 66.1: 9x² + y² &minus; 18x &minus; 6y + 9 = 0</div>
+              A = 9, C = 1, D = &minus;18, E = &minus;6, F = 9<br/>
+              ① h = 18/(2&times;9) = <strong>1</strong>, &nbsp; k = 6/(2&times;1) = <strong>3</strong><br/>
+              ② K = 9(1<sup>2</sup>) + 1(3<sup>2</sup>) &minus; 9 = 9 + 9 &minus; 9 = <strong>9</strong><br/>
+              ③ ใต้ x = 9/9 = <strong>1</strong>, ใต้ y = 9/1 = <strong>9</strong> &rArr; <strong>แนวตั้ง (a = 3, b = 1)</strong>
+            </div>
+            <div class="callout callout-ellipse math-eq">
+              <div class="callout-title">หน้า 29 ข้อ 66.2: 4x² + 9y² &minus; 48x &minus; 72y + 144 = 0</div>
+              A = 4, C = 9, D = &minus;48, E = &minus;72, F = 144<br/>
+              ① h = 48/(2&times;4) = <strong>6</strong>, &nbsp; k = 72/(2&times;9) = <strong>4</strong><br/>
+              ② K = 4(6<sup>2</sup>) + 9(4<sup>2</sup>) &minus; 144 = 144 + 144 &minus; 144 = <strong>144</strong><br/>
+              ③ ใต้ x = 144/4 = <strong>36</strong>, ใต้ y = 144/9 = <strong>16</strong> &rArr; <strong>แนวนอน (a = 6, b = 4)</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shortcut 5 -->
+        <div class="panel-box stack-sm">
+          <strong style="font-size:16px;color:var(--ellipse);">วิธีลัดที่ 5: ดู "แนวนอน vs แนวตั้ง" ใน 1 วินาที จากโจทย์ทั้ง 3 แบบ</strong>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>รูปแบบที่โจทย์ให้มา</th>
+                  <th style="color:var(--circle);">แนวนอน (บวก/ลบ a, c ที่ตัวหน้า h)</th>
+                  <th style="color:var(--ellipse);">แนวตั้ง (บวก/ลบ a, c ที่ตัวหลัง k)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. รูปมาตรฐาน</strong> (เศษส่วน = 1)</td>
+                  <td>ตัวหารใต้ <strong>x</strong> ใหญ่กว่า (เช่น x²/25 + y²/16 = 1)</td>
+                  <td>ตัวหารใต้ <strong>y</strong> ใหญ่กว่า (เช่น x²/9 + y²/25 = 1)</td>
+                </tr>
+                <tr>
+                  <td><strong>2. รูปทั่วไป</strong> Ax² + Cy² + ... = 0</td>
+                  <td>เลขหน้า <strong>x² น้อยกว่า</strong> (A &lt; C เช่น 4x² + 9y² ...) <em>*กลับด้าน!</em></td>
+                  <td>เลขหน้า <strong>y² น้อยกว่า</strong> (C &lt; A เช่น 9x² + y² ...) <em>*กลับด้าน!</em></td>
+                </tr>
+                <tr>
+                  <td><strong>3. โจทย์ให้พิกัด</strong> (จุดยอด/โฟกัส)</td>
+                  <td><strong>ค่า x เปลี่ยน</strong>, ค่า y คงที่ เช่น (&minus;8, 1) กับ (0, 1)</td>
+                  <td><strong>ค่า y เปลี่ยน</strong>, ค่า x คงที่ เช่น (0, 2) กับ (0, &minus;2)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Shortcut 6 & 7 -->
+        <div class="grid-2">
+          <div class="panel-box stack-sm">
+            <strong style="font-size:16px;color:var(--ellipse);">วิธีลัดที่ 6: พีทาโกรัสจำชุดเลข a, b, c</strong>
+            <p style="margin:0;font-size:14px;">จำแค่ <strong>"a คือพี่ใหญ่ (ด้านตรงข้ามมุมฉาก)"</strong> &rArr; <strong class="math-eq">a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup></strong></p>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;">
+              <li><strong>ชุด (3, 4, 5):</strong> หน้า 25 ข้อ 2 (a=5, b=3 &rArr; c=4) และ หน้า 28 ข้อ 65.2 (a=5, b=4 &rArr; c=3)</li>
+              <li><strong>ชุด (6, 8, 10):</strong> หน้า 28 ข้อ 65.1 (a=10, b=8 &rArr; c=6)</li>
+              <li><strong>ชุด (5, 12, 13)</strong> และ <strong>(8, 15, 17)</strong> ก็เจอบ่อยในข้อสอบจริง!</li>
+            </ul>
+          </div>
+
+          <div class="panel-box stack-sm">
+            <strong style="font-size:16px;color:var(--ellipse);">วิธีลัดที่ 7: ตรวจคำตอบ "ประกอบร่าง" ใน 5 วินาที</strong>
+            <p style="margin:0;font-size:14px;">พอจัดเป็นรูปทั่วไปแล้ว เอา <strong>จุดที่อยู่บนเส้นกราฟ</strong> แทนค่า (x, y) กลับเข้าไปต้องได้ <strong>= 0 เป๊ะ!</strong></p>
+            <div class="callout callout-warning" style="font-size:13px;">
+              <strong>ใช้แทนเช็กได้:</strong> จุดปลายเส้นผ่านศูนย์กลาง (วงกลม), จุดยอด V, จุดปลายแกนโท B, จุดตัดแกน<br/>
+              <strong>ห้ามแทนลงสมการ:</strong> จุดศูนย์กลาง C และจุดโฟกัส F (เพราะอยู่<em>ข้างใน</em> ไม่ได้อยู่บนเส้นกราฟ!)
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= TAB 2: GRAPH LAB ================= -->
+    <section id="panel-lab" class="tab-panel hidden">
+      <div class="card stack-sm">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="lab-mode-circle" class="btn btn-primary" onclick="setLabMode('circle')">โหมดวงกลม</button>
+            <button id="lab-mode-ellipse" class="btn" onclick="setLabMode('ellipse')">โหมดวงรี</button>
+          </div>
+          <div id="lab-preset-label" style="font-size:13px;color:var(--muted);">ปรับสไลเดอร์เพื่อดูสมการและส่วนประกอบเปลี่ยนแบบเรียลไทม์</div>
+        </div>
+
+        <div class="preset-strip">
+          <span style="font-size:12.5px;color:var(--muted);flex-shrink:0;">ตัวอย่างจากชีต:</span>
+          <div id="lab-presets" style="display:flex;gap:6px;"></div>
+        </div>
+
+        <div class="grid-lab">
+          <div class="canvas-shell">
+            <div class="canvas-ratio">
+              <canvas id="conic-canvas"></canvas>
+            </div>
+            <div id="ellipse-p-control" class="hidden" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 6px 2px;margin-top:8px;border-top:1px solid var(--border-soft);font-size:12.5px;">
+              <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:190px;">
+                <button id="btn-play-p" class="btn" style="padding:4px 10px;font-size:12px;" onclick="toggleAnimateP()">▶ หมุนจุด P</button>
+                <input id="slider-theta" type="range" min="0" max="360" value="55" style="flex:1;" />
+              </div>
+              <span id="pf-sum-readout" class="mono" style="font-weight:700;color:var(--primary);"></span>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="panel-box">
+              <div class="slider-group">
+                <div class="slider-header"><span>จุดศูนย์กลางแกน x (h)</span><span id="val-h">0</span></div>
+                <input id="slider-h" type="range" min="-12" max="12" step="0.5" value="0" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-header"><span>จุดศูนย์กลางแกน y (k)</span><span id="val-k">0</span></div>
+                <input id="slider-k" type="range" min="-15" max="12" step="0.5" value="0" />
+              </div>
+              <div id="ctrl-r" class="slider-group">
+                <div class="slider-header"><span>รัศมี (r)</span><span id="val-r">4</span></div>
+                <input id="slider-r" type="range" min="1" max="12" step="0.1" value="4" />
+              </div>
+              <div id="ctrl-rx" class="slider-group hidden">
+                <div class="slider-header"><span>ครึ่งแกนแนวนอน (ใต้ x)</span><span id="val-rx">5</span></div>
+                <input id="slider-rx" type="range" min="1" max="12" step="0.1" value="5" />
+              </div>
+              <div id="ctrl-ry" class="slider-group hidden">
+                <div class="slider-header"><span>ครึ่งแกนแนวตั้ง (ใต้ y)</span><span id="val-ry">3</span></div>
+                <input id="slider-ry" type="range" min="1" max="12" step="0.1" value="3" />
+              </div>
+            </div>
+
+            <div id="lab-readout" class="panel-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: ALL 29 WORKSHEET PROBLEMS ================= -->
+    <section id="panel-practice" class="tab-panel hidden stack-sm">
+      <div class="card" style="padding:14px 18px;">
+        <div class="toolbar">
+          <div class="filter-strip">
+            <button class="btn btn-primary filter-btn" data-filter="all">ทั้งหมด (29)</button>
+            <button class="btn filter-btn" data-filter="circle">วงกลม (15)</button>
+            <button class="btn filter-btn" data-filter="ellipse">วงรี (14)</button>
+            <button class="btn filter-btn" data-filter="decompose">แยกชิ้นส่วน</button>
+            <button class="btn filter-btn" data-filter="compose">ประกอบร่าง</button>
+            <button class="btn filter-btn" data-filter="todo">ยังไม่ติ๊กเข้าใจ</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <input id="search-prob" type="search" class="search-input" placeholder="ค้นหาหน้า/เลขข้อ เช่น หน้า 29 หรือ 65" oninput="renderProblems()" />
+            <button id="toggle-all-sol" class="btn" onclick="toggleAllSolutions()">เปิดเฉลยทุกข้อ</button>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:10px;">
+          เคล็ดลับ: ลองคิดในกระดาษก่อน แล้วกด <strong>คำใบ้</strong> &rarr; <strong>วิธีทำเต็ม</strong> หรือ <strong>วิธีลัด</strong> เพื่อเช็กคำตอบ และกด <strong>ดูกราฟข้อนี้</strong> เพื่อเห็นภาพจริง!
+        </div>
+      </div>
+
+      <div id="problems-container" class="stack-sm"></div>
+    </section>
+
+    <!-- ================= TAB 4: INTERACTIVE QUIZ ================= -->
+    <section id="panel-quiz" class="tab-panel hidden">
+      <div class="card stack-sm">
+        <div class="card-head">
+          <div>
+            <h2>มินิควิซจำลองสอบ (ดักจุดผิดบ่อยในชีต)</h2>
+            <p class="subtitle">เลือกคำตอบแล้วดูเฉลยพร้อมเหตุผลได้ทันที</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="quiz-topic" class="select-input" onchange="startQuiz(false)">
+              <option value="all">ทุกหัวข้อ (12 ข้อ)</option>
+              <option value="circle">เฉพาะวงกลม (6 ข้อ)</option>
+              <option value="ellipse">เฉพาะวงรี (6 ข้อ)</option>
+            </select>
+            <button class="btn btn-soft-primary" onclick="startQuiz(true)">🔀 สุ่มเริ่มใหม่</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;font-size:13px;">
+          <span id="quiz-progress-text" style="color:var(--muted);font-weight:600;"></span>
+          <span id="quiz-score-text" style="color:var(--success);font-weight:700;"></span>
+        </div>
+        <div class="bar-track" style="height:9px;"><div id="quiz-progress-bar" class="bar-fill" style="width:0%"></div></div>
+
+        <div id="quiz-body" class="stack-sm" style="padding-top:4px;"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: GENERAL FORM SOLVER ================= -->
+    <section id="panel-solver" class="tab-panel hidden">
+      <div class="card stack-sm">
+        <div>
+          <h2>เครื่องมือวิเคราะห์ &amp; ตรวจสมการรูปทั่วไป</h2>
+          <p class="subtitle">กรอกสัมประสิทธิ์ของ <strong class="mono" style="color:var(--fg);">Ax² + Cy² + Dx + Ey + F = 0</strong> เพื่อดูวิธีจัดรูปกำลังสองสมบูรณ์และส่วนประกอบทั้งหมด</p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12.5px;">
+          <span style="color:var(--muted);">ลองใส่โจทย์จากชีต:</span>
+          <button class="btn" onclick="fillSolver(4,4,-36,-24,8)">หน้า 21 ข้อ 2 (วงกลม)</button>
+          <button class="btn" onclick="fillSolver(9,1,-18,-6,9)">หน้า 29 ข้อ 66.1 (วงรีตั้ง)</button>
+          <button class="btn" onclick="fillSolver(4,9,-48,-72,144)">หน้า 29 ข้อ 66.2 (วงรีนอน)</button>
+          <button class="btn" onclick="fillSolver(1,1,2,-4,10)">กรณีไม่เกิดกราฟ</button>
+        </div>
+
+        <div class="grid-5">
+          <div><label class="field-lbl" for="inp-A">A (หน้า x²)</label><input id="inp-A" class="num-input" type="number" step="any" value="4" /></div>
+          <div><label class="field-lbl" for="inp-C">C (หน้า y²)</label><input id="inp-C" class="num-input" type="number" step="any" value="9" /></div>
+          <div><label class="field-lbl" for="inp-D">D (หน้า x)</label><input id="inp-D" class="num-input" type="number" step="any" value="-48" /></div>
+          <div><label class="field-lbl" for="inp-E">E (หน้า y)</label><input id="inp-E" class="num-input" type="number" step="any" value="-72" /></div>
+          <div><label class="field-lbl" for="inp-F">F (ค่าคงตัว)</label><input id="inp-F" class="num-input" type="number" step="any" value="144" /></div>
+        </div>
+
+        <div>
+          <button class="btn btn-primary" style="padding:10px 20px;font-size:14px;" onclick="runSolver()">วิเคราะห์สมการทันที</button>
+        </div>
+
+        <div id="solver-output"></div>
+      </div>
+    </section>
+
+    <footer>
+      เว็บติวคณิตศาสตร์ภาคตัดกรวย (วงกลม &amp; วงรี) • สร้างจากไฟล์ในโฟลเดอร์ test math ครบทั้ง 14 รูป (หน้า 18–31) • ใช้งานออฟไลน์ได้ทันที
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================
+    // THEME MANAGEMENT
+    // =========================================================
+    function initTheme() {
+      let saved = 'dark';
+      try { saved = localStorage.getItem('conic_web_theme') || 'dark'; } catch (_) {}
+      applyTheme(saved);
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = t === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+      try { localStorage.setItem('conic_web_theme', t); } catch (_) {}
+      if (typeof drawGraph === 'function' && currentTab === 'lab') drawGraph();
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+
+    // =========================================================
+    // HTML MATH HELPERS
+    // =========================================================
+    const frac = (n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+    const sq = (x) => `<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">${x}</span></span>`;
+    const fmtNum = (n) => {
+      if (Math.abs(n) < 1e-9) return '0';
+      if (Number.isInteger(n)) return String(n);
+      return Number(n.toFixed(2)).toString();
+    };
+    const fmtSignTerm = (coeff, sym) => {
+      if (Math.abs(coeff) < 1e-9) return '';
+      const sign = coeff > 0 ? ' + ' : ' &minus; ';
+      const abs = Math.abs(coeff);
+      const val = (sym && Math.abs(abs - 1) < 1e-9) ? '' : fmtNum(abs);
+      return `${sign}${val}${sym}`;
+    };
+    const fmtParen = (v, coord) => {
+      if (Math.abs(coord) < 1e-9) return `${v}<sup>2</sup>`;
+      return coord > 0 ? `(${v} &minus; ${fmtNum(coord)})<sup>2</sup>` : `(${v} + ${fmtNum(Math.abs(coord))})<sup>2</sup>`;
+    };
+
+    // =========================================================
+    // ALL 29 WORKSHEET PROBLEMS (PAGES 18–31)
+    // =========================================================
+    const PROBLEMS = [
+      // CIRCLE p.19
+      {
+        id: 'p19-ex', page: 19, num: 'ตัวอย่าง', topic: 'circle', kind: 'decompose',
+        prompt: `แยกส่วนประกอบของวงกลม: <span class="math-eq"><strong>x<sup>2</sup> + y<sup>2</sup> = 9</strong></span>`,
+        hint: `เทียบกับรูปมาตรฐาน x² + y² = r² จุดศูนย์กลางจะอยู่ที่ (0, 0) และฝั่งขวาคือ r²`,
+        steps: [
+          `เทียบกับสมการ x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup>`,
+          `จะได้จุดศูนย์กลาง = <strong>(0, 0)</strong>`,
+          `r<sup>2</sup> = 9 &rArr; r = ${sq('9')} = <strong>3</strong>`
+        ],
+        answer: `จุดศูนย์กลาง (0, 0), รัศมี r = 3`,
+        graph: { mode: 'circle', h: 0, k: 0, r: 3, label: 'หน้า 19 ตัวอย่าง: x² + y² = 9' }
+      },
+      {
+        id: 'p19-31', page: 19, num: 'ข้อ 3.1', topic: 'circle', kind: 'decompose',
+        prompt: `จงหารัศมีและจุดศูนย์กลางของ: <span class="math-eq"><strong>(x &minus; 2)<sup>2</sup> + (y &minus; 3)<sup>2</sup> = 4</strong></span>`,
+        hint: `ดูเลขในวงเล็บแล้ว "กลับเครื่องหมาย" จะได้ (h, k) ส่วนรัศมีให้ถอดรูทฝั่งขวา`,
+        steps: [
+          `เทียบกับ (x &minus; h)<sup>2</sup> + (y &minus; k)<sup>2</sup> = r<sup>2</sup>`,
+          `h = 2, k = 3 &rArr; จุดศูนย์กลาง <strong>(2, 3)</strong>`,
+          `r<sup>2</sup> = 4 &rArr; r = <strong>2</strong>`
+        ],
+        answer: `จุดศูนย์กลาง (2, 3), รัศมี r = 2`,
+        graph: { mode: 'circle', h: 2, k: 3, r: 2, label: 'หน้า 19 ข้อ 3.1: (x−2)² + (y−3)² = 4' }
+      },
+      {
+        id: 'p19-32', page: 19, num: 'ข้อ 3.2', topic: 'circle', kind: 'decompose',
+        prompt: `จงหารัศมีและจุดศูนย์กลางของ: <span class="math-eq"><strong>(x + 2)<sup>2</sup> + (y &minus; 3)<sup>2</sup> = 10</strong></span>`,
+        hint: `(x + 2) คือ (x − (−2)) ดังนั้น h ติดลบนะ!`,
+        steps: [
+          `จัดรูปเป็น (x &minus; (&minus;2))<sup>2</sup> + (y &minus; 3)<sup>2</sup> = 10`,
+          `จุดศูนย์กลาง = <strong>(&minus;2, 3)</strong>`,
+          `r<sup>2</sup> = 10 &rArr; r = <strong>${sq('10')}</strong>`
+        ],
+        answer: `จุดศูนย์กลาง (&minus;2, 3), รัศมี r = ${sq('10')}`,
+        graph: { mode: 'circle', h: -2, k: 3, r: Math.sqrt(10), label: 'หน้า 19 ข้อ 3.2: (x+2)² + (y−3)² = 10' }
+      },
+      {
+        id: 'p19-33', page: 19, num: 'ข้อ 3.3', topic: 'circle', kind: 'decompose',
+        prompt: `จงหารัศมีและจุดศูนย์กลางของ: <span class="math-eq"><strong>x<sup>2</sup> + (y &minus; 1)<sup>2</sup> = 16</strong></span>`,
+        hint: `x² เดี่ยวๆ คือ (x − 0)² ดังนั้น h = 0`,
+        steps: [
+          `เทียบกับ (x &minus; 0)<sup>2</sup> + (y &minus; 1)<sup>2</sup> = 4<sup>2</sup>`,
+          `จุดศูนย์กลาง = <strong>(0, 1)</strong>, รัศมี r = <strong>4</strong>`
+        ],
+        answer: `จุดศูนย์กลาง (0, 1), รัศมี r = 4`,
+        graph: { mode: 'circle', h: 0, k: 1, r: 4, label: 'หน้า 19 ข้อ 3.3: x² + (y−1)² = 16' }
+      },
+      {
+        id: 'p19-34', page: 19, num: 'ข้อ 3.4', topic: 'circle', kind: 'decompose',
+        prompt: `จงหารัศมีและจุดศูนย์กลางของ: <span class="math-eq"><strong>(x + 1)<sup>2</sup> + y<sup>2</sup> = 20</strong></span>`,
+        hint: `อย่าลืมถอดรูปอย่างง่ายของ √20 = √(4×5) = 2√5`,
+        steps: [
+          `เทียบกับ (x &minus; (&minus;1))<sup>2</sup> + (y &minus; 0)<sup>2</sup> = 20`,
+          `จุดศูนย์กลาง = <strong>(&minus;1, 0)</strong>`,
+          `r = ${sq('20')} = ${sq('4 &times; 5')} = <strong>2${sq('5')}</strong>`
+        ],
+        answer: `จุดศูนย์กลาง (&minus;1, 0), รัศมี r = 2${sq('5')}`,
+        graph: { mode: 'circle', h: -1, k: 0, r: Math.sqrt(20), label: 'หน้า 19 ข้อ 3.4: (x+1)² + y² = 20' }
+      },
+      // CIRCLE p.20
+      {
+        id: 'p20-ex', page: 20, num: 'ตัวอย่าง', topic: 'circle', kind: 'decompose',
+        prompt: `จงหาจุดศูนย์กลางและรัศมีของวงกลม: <span class="math-eq"><strong>2x<sup>2</sup> + 2y<sup>2</sup> + 4x &minus; 8y + 8 = 0</strong></span>`,
+        hint: `สังเกตเลข 2 หน้า x² และ y²! ต้องหาร 2 ตลอดทั้งสมการก่อน`,
+        steps: [
+          `หาร 2 ทั้งสมการ: x<sup>2</sup> + y<sup>2</sup> + 2x &minus; 4y + 4 = 0`,
+          `จัดกำลังสองสมบูรณ์: (x<sup>2</sup> + 2x + 1) + (y<sup>2</sup> &minus; 4y + 4) = &minus;4 + 1 + 4`,
+          `(x + 1)<sup>2</sup> + (y &minus; 2)<sup>2</sup> = 1`,
+          `จุดศูนย์กลาง = <strong>(&minus;1, 2)</strong>, รัศมี r = <strong>1</strong>`
+        ],
+        shortcut: `หลังหาร 2 จะได้ D = 2, E = &minus;4, F = 4<br/>ศูนย์กลาง: h = &minus;2/2 = &minus;1, k = &minus;(&minus;4)/2 = 2 &rArr; <strong>(&minus;1, 2)</strong><br/>รัศมี: r = ${sq('(&minus;1)<sup>2</sup> + 2<sup>2</sup> &minus; 4')} = ${sq('1')} = <strong>1</strong>`,
+        answer: `จุดศูนย์กลาง (&minus;1, 2), รัศมี r = 1`,
+        graph: { mode: 'circle', h: -1, k: 2, r: 1, label: 'หน้า 20 ตัวอย่าง: 2x²+2y²+4x−8y+8=0' }
+      },
+      {
+        id: 'p20-1', page: 20, num: 'ข้อ 1', topic: 'circle', kind: 'decompose',
+        prompt: `จงหารัศมีและจุดศูนย์กลางของ: <span class="math-eq"><strong>x<sup>2</sup> + y<sup>2</sup> &minus; 6x + 4y &minus; 3 = 0</strong></span>`,
+        hint: `หน้า x² และ y² เป็น 1 แล้ว ใช้ D = −6, E = 4, F = −3 ได้เลย`,
+        steps: [
+          `จัดกลุ่ม: (x<sup>2</sup> &minus; 6x) + (y<sup>2</sup> + 4y) = 3`,
+          `เติมกำลังสองสมบูรณ์: (x<sup>2</sup> &minus; 6x + 9) + (y<sup>2</sup> + 4y + 4) = 3 + 9 + 4`,
+          `(x &minus; 3)<sup>2</sup> + (y + 2)<sup>2</sup> = 16`,
+          `จุดศูนย์กลาง = <strong>(3, &minus;2)</strong>, รัศมี r = <strong>4</strong>`
+        ],
+        shortcut: `h = &minus;(&minus;6)/2 = 3, k = &minus;4/2 = &minus;2 &rArr; <strong>(3, &minus;2)</strong><br/>r = ${sq('3<sup>2</sup> + (&minus;2)<sup>2</sup> &minus; (&minus;3)')} = ${sq('9 + 4 + 3')} = ${sq('16')} = <strong>4</strong>`,
+        answer: `จุดศูนย์กลาง (3, &minus;2), รัศมี r = 4`,
+        graph: { mode: 'circle', h: 3, k: -2, r: 4, label: 'หน้า 20 ข้อ 1: x²+y²−6x+4y−3=0' }
+      },
+      {
+        id: 'p20-2', page: 20, num: 'ข้อ 2', topic: 'circle', kind: 'decompose',
+        prompt: `จงหารัศมีและจุดศูนย์กลางของ: <span class="math-eq"><strong>x<sup>2</sup> + y<sup>2</sup> + 10x + 24y + 69 = 0</strong></span>`,
+        hint: `ครึ่งของ 10 คือ 5, ครึ่งของ 24 คือ 12 (ระวังเครื่องหมายบวก → กลับเป็นลบ)`,
+        steps: [
+          `จัดกลุ่ม: (x<sup>2</sup> + 10x + 25) + (y<sup>2</sup> + 24y + 144) = &minus;69 + 25 + 144`,
+          `(x + 5)<sup>2</sup> + (y + 12)<sup>2</sup> = 100`,
+          `จุดศูนย์กลาง = <strong>(&minus;5, &minus;12)</strong>, รัศมี r = ${sq('100')} = <strong>10</strong>`
+        ],
+        shortcut: `h = &minus;10/2 = &minus;5, k = &minus;24/2 = &minus;12 &rArr; <strong>(&minus;5, &minus;12)</strong><br/>r = ${sq('(&minus;5)<sup>2</sup> + (&minus;12)<sup>2</sup> &minus; 69')} = ${sq('25 + 144 &minus; 69')} = ${sq('100')} = <strong>10</strong>`,
+        answer: `จุดศูนย์กลาง (&minus;5, &minus;12), รัศมี r = 10`,
+        graph: { mode: 'circle', h: -5, k: -12, r: 10, label: 'หน้า 20 ข้อ 2: x²+y²+10x+24y+69=0' }
+      },
+      // CIRCLE p.21
+      {
+        id: 'p21-1', page: 21, num: 'ข้อ 1', topic: 'circle', kind: 'decompose',
+        prompt: `จงหารัศมีและจุดศูนย์กลางของ: <span class="math-eq"><strong>x<sup>2</sup> + y<sup>2</sup> + 6x &minus; 2y + 3 = 0</strong></span>`,
+        hint: `D = 6, E = −2, F = 3 → กลับเครื่องหมายหาร 2 จะได้ (−3, 1)`,
+        steps: [
+          `(x<sup>2</sup> + 6x + 9) + (y<sup>2</sup> &minus; 2y + 1) = &minus;3 + 9 + 1`,
+          `(x + 3)<sup>2</sup> + (y &minus; 1)<sup>2</sup> = 7`,
+          `จุดศูนย์กลาง = <strong>(&minus;3, 1)</strong>, รัศมี r = <strong>${sq('7')}</strong>`
+        ],
+        shortcut: `h = &minus;6/2 = &minus;3, k = &minus;(&minus;2)/2 = 1 &rArr; <strong>(&minus;3, 1)</strong><br/>r = ${sq('(&minus;3)<sup>2</sup> + 1<sup>2</sup> &minus; 3')} = <strong>${sq('7')}</strong>`,
+        answer: `จุดศูนย์กลาง (&minus;3, 1), รัศมี r = ${sq('7')}`,
+        graph: { mode: 'circle', h: -3, k: 1, r: Math.sqrt(7), label: 'หน้า 21 ข้อ 1: x²+y²+6x−2y+3=0' }
+      },
+      {
+        id: 'p21-2', page: 21, num: 'ข้อ 2', topic: 'circle', kind: 'decompose',
+        prompt: `จงหารัศมีและจุดศูนย์กลางของ: <span class="math-eq"><strong>4x<sup>2</sup> + 4y<sup>2</sup> &minus; 36x &minus; 24y + 8 = 0</strong></span>`,
+        hint: `หาร 4 ตลอดทั้งสมการก่อน! ระวัง 36/4 = 9 เป็นเลขคี่ ทำให้ h เป็นเศษส่วน 9/2`,
+        steps: [
+          `หาร 4 ทั้งสมการ: x<sup>2</sup> + y<sup>2</sup> &minus; 9x &minus; 6y + 2 = 0`,
+          `เติมกำลังสองสมบูรณ์: (x &minus; ${frac('9','2')})<sup>2</sup> + (y &minus; 3)<sup>2</sup> = &minus;2 + ${frac('81','4')} + 9`,
+          `(x &minus; ${frac('9','2')})<sup>2</sup> + (y &minus; 3)<sup>2</sup> = 7 + ${frac('81','4')} = ${frac('109','4')}`,
+          `จุดศูนย์กลาง = <strong>(${frac('9','2')}, 3)</strong>, รัศมี r = <strong>${frac(sq('109'), '2')}</strong>`
+        ],
+        shortcut: `หลังหาร 4: D = &minus;9, E = &minus;6, F = 2<br/>ศูนย์กลาง: (${frac('9','2')}, 3)<br/>r = ${frac(sq('(&minus;9)<sup>2</sup> + (&minus;6)<sup>2</sup> &minus; 4(2)'), '2')} = ${frac(sq('81 + 36 &minus; 8'), '2')} = <strong>${frac(sq('109'), '2')}</strong>`,
+        answer: `จุดศูนย์กลาง (${frac('9','2')}, 3), รัศมี r = ${frac(sq('109'), '2')}`,
+        graph: { mode: 'circle', h: 4.5, k: 3, r: Math.sqrt(109)/2, label: 'หน้า 21 ข้อ 2: 4x²+4y²−36x−24y+8=0' }
+      },
+      // CIRCLE p.22
+      {
+        id: 'p22-1', page: 22, num: 'ข้อ 1', topic: 'circle', kind: 'compose',
+        prompt: `จงหาสมการวงกลมที่มีจุดศูนย์กลางอยู่ที่ (0, 0) มีรัศมีเท่ากับ 3`,
+        hint: `แทนค่า r = 3 ใน x² + y² = r²`,
+        steps: [
+          `ใช้สมการ x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup>`,
+          `แทน r = 3 &rArr; <strong>x<sup>2</sup> + y<sup>2</sup> = 9</strong>`
+        ],
+        answer: `x<sup>2</sup> + y<sup>2</sup> = 9`,
+        graph: { mode: 'circle', h: 0, k: 0, r: 3, label: 'หน้า 22 ข้อ 1: C(0,0), r=3' }
+      },
+      {
+        id: 'p22-2', page: 22, num: 'ข้อ 2', topic: 'circle', kind: 'compose',
+        prompt: `จงหาสมการวงกลมที่มีจุดศูนย์กลางอยู่ที่ (4, &minus;2) รัศมีเท่ากับ 5`,
+        hint: `แทน h = 4, k = −2, r = 5 ใน (x − h)² + (y − k)² = r²`,
+        steps: [
+          `(x &minus; 4)<sup>2</sup> + (y &minus; (&minus;2))<sup>2</sup> = 5<sup>2</sup>`,
+          `รูปมาตรฐาน: <strong>(x &minus; 4)<sup>2</sup> + (y + 2)<sup>2</sup> = 25</strong>`,
+          `กระจายเป็นรูปทั่วไป: (x<sup>2</sup> &minus; 8x + 16) + (y<sup>2</sup> + 4y + 4) = 25 &rArr; <strong>x<sup>2</sup> + y<sup>2</sup> &minus; 8x + 4y &minus; 5 = 0</strong>`
+        ],
+        answer: `(x &minus; 4)<sup>2</sup> + (y + 2)<sup>2</sup> = 25 &nbsp;(รูปทั่วไป: x<sup>2</sup> + y<sup>2</sup> &minus; 8x + 4y &minus; 5 = 0)`,
+        graph: { mode: 'circle', h: 4, k: -2, r: 5, label: 'หน้า 22 ข้อ 2: C(4,−2), r=5' }
+      },
+      {
+        id: 'p22-3', page: 22, num: 'ข้อ 3', topic: 'circle', kind: 'compose',
+        prompt: `จงหาสมการวงกลม ที่มีจุดศูนย์กลาง (1, &minus;1) และมีรัศมียาว 3`,
+        hint: `แทน h = 1, k = −1, r = 3 ในรูปมาตรฐานแล้วกระจาย`,
+        steps: [
+          `รูปมาตรฐาน: <strong>(x &minus; 1)<sup>2</sup> + (y + 1)<sup>2</sup> = 9</strong>`,
+          `กระจายเป็นรูปทั่วไป: (x<sup>2</sup> &minus; 2x + 1) + (y<sup>2</sup> + 2y + 1) = 9`,
+          `<strong>x<sup>2</sup> + y<sup>2</sup> &minus; 2x + 2y &minus; 7 = 0</strong>`
+        ],
+        answer: `(x &minus; 1)<sup>2</sup> + (y + 1)<sup>2</sup> = 9 &nbsp;(รูปทั่วไป: x<sup>2</sup> + y<sup>2</sup> &minus; 2x + 2y &minus; 7 = 0)`,
+        graph: { mode: 'circle', h: 1, k: -1, r: 3, label: 'หน้า 22 ข้อ 3: C(1,−1), r=3' }
+      },
+      // CIRCLE p.23
+      {
+        id: 'p23-51', page: 23, num: 'ข้อ 51', topic: 'circle', kind: 'compose',
+        prompt: `จงหาสมการวงกลมที่มีจุดศูนย์กลางที่จุด (5, &minus;1) และเส้นรอบวงยาว 14&pi; หน่วย`,
+        hint: `จำสูตรเส้นรอบวง = 2πr เพื่อแก้หาค่ารัศมี r ก่อน`,
+        steps: [
+          `จากสูตรเส้นรอบวง 2&pi;r = 14&pi; &rArr; <strong>r = 7</strong>`,
+          `แทน h = 5, k = &minus;1, r = 7: <strong>(x &minus; 5)<sup>2</sup> + (y + 1)<sup>2</sup> = 49</strong>`,
+          `รูปทั่วไป: x<sup>2</sup> &minus; 10x + 25 + y<sup>2</sup> + 2y + 1 &minus; 49 = 0 &rArr; <strong>x<sup>2</sup> + y<sup>2</sup> &minus; 10x + 2y &minus; 23 = 0</strong>`
+        ],
+        answer: `(x &minus; 5)<sup>2</sup> + (y + 1)<sup>2</sup> = 49 &nbsp;(รูปทั่วไป: x<sup>2</sup> + y<sup>2</sup> &minus; 10x + 2y &minus; 23 = 0)`,
+        graph: { mode: 'circle', h: 5, k: -1, r: 7, label: 'หน้า 23 ข้อ 51: C(5,−1), r=7' }
+      },
+      {
+        id: 'p23-41', page: 23, num: 'ข้อ 4.1', topic: 'circle', kind: 'compose',
+        prompt: `จงหาสมการวงกลมที่มีจุดปลายของเส้นผ่านศูนย์กลางอยู่ที่ (&minus;1, 2) และ (4, 5)`,
+        hint: `1) ศูนย์กลาง = จุดกึ่งกลางของปลายทั้งสอง 2) รัศมี = ครึ่งหนึ่งของระยะระหว่างจุดสองจุด`,
+        steps: [
+          `จุดศูนย์กลาง (จุดกึ่งกลาง): h = ${frac('&minus;1 + 4', '2')} = ${frac('3','2')}, &nbsp; k = ${frac('2 + 5', '2')} = ${frac('7','2')} &rArr; <strong>(${frac('3','2')}, ${frac('7','2')})</strong>`,
+          `ความยาวเส้นผ่านศูนย์กลาง d = ${sq('(4 &minus; (&minus;1))<sup>2</sup> + (5 &minus; 2)<sup>2</sup>')} = ${sq('25 + 9')} = ${sq('34')}`,
+          `รัศมี r = ${frac(sq('34'), '2')} &rArr; r<sup>2</sup> = ${frac('34','4')} = ${frac('17','2')}`,
+          `รูปมาตรฐาน: <strong>(x &minus; ${frac('3','2')})<sup>2</sup> + (y &minus; ${frac('7','2')})<sup>2</sup> = ${frac('17','2')}</strong>`,
+          `รูปทั่วไป: x<sup>2</sup> &minus; 3x + ${frac('9','4')} + y<sup>2</sup> &minus; 7y + ${frac('49','4')} = ${frac('34','4')} &rArr; <strong>x<sup>2</sup> + y<sup>2</sup> &minus; 3x &minus; 7y + 6 = 0</strong>`
+        ],
+        shortcut: `สูตรลัดเมื่อรู้ปลายเส้นผ่านศูนย์กลาง (x₁,y₁), (x₂,y₂):<br/>(x &minus; x₁)(x &minus; x₂) + (y &minus; y₁)(y &minus; y₂) = 0<br/>(x + 1)(x &minus; 4) + (y &minus; 2)(y &minus; 5) = 0<br/>(x<sup>2</sup> &minus; 3x &minus; 4) + (y<sup>2</sup> &minus; 7y + 10) = 0 &rArr; <strong>x<sup>2</sup> + y<sup>2</sup> &minus; 3x &minus; 7y + 6 = 0</strong>`,
+        answer: `(x &minus; ${frac('3','2')})<sup>2</sup> + (y &minus; ${frac('7','2')})<sup>2</sup> = ${frac('17','2')} &nbsp;(รูปทั่วไป: x<sup>2</sup> + y<sup>2</sup> &minus; 3x &minus; 7y + 6 = 0)`,
+        graph: { mode: 'circle', h: 1.5, k: 3.5, r: Math.sqrt(34)/2, label: 'หน้า 23 ข้อ 4.1: ปลาย (−1,2) และ (4,5)' }
+      },
+      // ELLIPSE p.25
+      {
+        id: 'p25-1', page: 25, num: 'ข้อ 1', topic: 'ellipse', kind: 'decompose',
+        prompt: `หาจุดศูนย์กลาง จุดยอด โฟกัส จุดปลายแกนโท และความยาวลาตัสเรกตัมของ: <span class="math-eq"><strong>${frac('x<sup>2</sup>','16')} + ${frac('y<sup>2</sup>','9')} = 1</strong></span>`,
+        hint: `ตัวหารใต้ x คือ 16 (ใหญ่กว่า 9) → วงรีแนวนอน! a = 4, b = 3, หา c จาก c² = a² − b²`,
+        steps: [
+          `ตัวหารใต้ x ใหญ่กว่า &rArr; <strong>แนวนอน</strong>, ศูนย์กลาง (0, 0)`,
+          `a<sup>2</sup> = 16 &rArr; a = 4, &nbsp; b<sup>2</sup> = 9 &rArr; b = 3`,
+          `c = ${sq('16 &minus; 9')} = ${sq('7')}`,
+          `จุดยอด: (4, 0), (&minus;4, 0) | โฟกัส: (${sq('7')}, 0), (&minus;${sq('7')}, 0) | ปลายแกนโท: (0, 3), (0, &minus;3)`,
+          `ความยาวลาตัสเรกตัม = ${frac('2b<sup>2</sup>','a')} = ${frac('2(9)','4')} = <strong>${frac('9','2')}</strong>`
+        ],
+        answer: `C(0,0) • V(&plusmn;4,0) • F(&plusmn;${sq('7')},0) • B(0,&plusmn;3) • LR = ${frac('9','2')}`,
+        graph: { mode: 'ellipse', h: 0, k: 0, rx: 4, ry: 3, label: 'หน้า 25 ข้อ 1: x²/16 + y²/9 = 1' }
+      },
+      {
+        id: 'p25-2', page: 25, num: 'ข้อ 2', topic: 'ellipse', kind: 'decompose',
+        prompt: `หาจุดศูนย์กลาง จุดยอด โฟกัส จุดปลายแกนโท และความยาวลาตัสเรกตัมของ: <span class="math-eq"><strong>${frac('x<sup>2</sup>','9')} + ${frac('y<sup>2</sup>','25')} = 1</strong></span>`,
+        hint: `ระวัง! 25 อยู่ใต้ y² → วงรีแนวตั้ง (a = 5, b = 3, c = 4)`,
+        steps: [
+          `ตัวหารใต้ y ใหญ่กว่า &rArr; <strong>แนวตั้ง</strong>, ศูนย์กลาง (0, 0)`,
+          `a<sup>2</sup> = 25 &rArr; a = 5, &nbsp; b<sup>2</sup> = 9 &rArr; b = 3, &nbsp; c = ${sq('25 &minus; 9')} = 4`,
+          `จุดยอด: (0, 5), (0, &minus;5) | โฟกัส: (0, 4), (0, &minus;4) | ปลายแกนโท: (3, 0), (&minus;3, 0)`,
+          `ความยาวลาตัสเรกตัม = ${frac('2(9)','5')} = <strong>${frac('18','5')}</strong> (3.6)`
+        ],
+        answer: `C(0,0) • V(0,&plusmn;5) • F(0,&plusmn;4) • B(&plusmn;3,0) • LR = ${frac('18','5')}`,
+        graph: { mode: 'ellipse', h: 0, k: 0, rx: 3, ry: 5, label: 'หน้า 25 ข้อ 2: x²/9 + y²/25 = 1' }
+      },
+      {
+        id: 'p25-3', page: 25, num: 'ข้อ 3', topic: 'ellipse', kind: 'decompose',
+        prompt: `หาจุดศูนย์กลาง จุดยอด โฟกัส จุดปลายแกนโท และความยาวลาตัสเรกตัมของ: <span class="math-eq"><strong>4x<sup>2</sup> + 9y<sup>2</sup> = 36</strong></span>`,
+        hint: `ทำฝั่งขวาให้เป็น 1 ด้วยการหาร 36 ตลอดทั้งสมการก่อน`,
+        steps: [
+          `หาร 36 ทั้งสมการ: ${frac('x<sup>2</sup>','9')} + ${frac('y<sup>2</sup>','4')} = 1`,
+          `แนวนอน, ศูนย์กลาง (0, 0), a = 3, b = 2, c = ${sq('9 &minus; 4')} = ${sq('5')}`,
+          `จุดยอด: (3, 0), (&minus;3, 0) | โฟกัส: (${sq('5')}, 0), (&minus;${sq('5')}, 0) | ปลายแกนโท: (0, 2), (0, &minus;2)`,
+          `ความยาวลาตัสเรกตัม = ${frac('2(4)','3')} = <strong>${frac('8','3')}</strong>`
+        ],
+        answer: `C(0,0) • V(&plusmn;3,0) • F(&plusmn;${sq('5')},0) • B(0,&plusmn;2) • LR = ${frac('8','3')}`,
+        graph: { mode: 'ellipse', h: 0, k: 0, rx: 3, ry: 2, label: 'หน้า 25 ข้อ 3: 4x² + 9y² = 36' }
+      },
+      // ELLIPSE p.26
+      {
+        id: 'p26-1', page: 26, num: 'ข้อ 1', topic: 'ellipse', kind: 'compose',
+        prompt: `หาสมการวงรีเมื่อโฟกัสอยู่ที่ (3, 0) และ (&minus;3, 0) และผลบวกค่าคงตัวเท่ากับ 8 หน่วย`,
+        hint: `ผลบวกค่าคงตัว = 2a เสมอ! และโฟกัสอยู่บนแกน x → แนวนอน`,
+        steps: [
+          `โฟกัส (&plusmn;3, 0) &rArr; ศูนย์กลาง (0, 0), <strong>แนวนอน</strong>, c = 3`,
+          `ผลบวกค่าคงตัว 2a = 8 &rArr; a = 4 &rArr; a<sup>2</sup> = 16`,
+          `b<sup>2</sup> = a<sup>2</sup> &minus; c<sup>2</sup> = 16 &minus; 9 = 7`,
+          `สมการ: <strong>${frac('x<sup>2</sup>','16')} + ${frac('y<sup>2</sup>','7')} = 1</strong> (หรือ 7x<sup>2</sup> + 16y<sup>2</sup> = 112)`
+        ],
+        answer: `${frac('x<sup>2</sup>','16')} + ${frac('y<sup>2</sup>','7')} = 1`,
+        graph: { mode: 'ellipse', h: 0, k: 0, rx: 4, ry: Math.sqrt(7), label: 'หน้า 26 ข้อ 1: x²/16 + y²/7 = 1' }
+      },
+      {
+        id: 'p26-2a', page: 26, num: 'ข้อ 2 (บน)', topic: 'ellipse', kind: 'compose',
+        prompt: `หาสมการวงรีเมื่อจุดยอดอยู่ที่ (5, 0) และ (&minus;5, 0) โฟกัสจุดหนึ่งอยู่ที่ (2, 0)`,
+        hint: `จุดยอดอยู่บนแกน x → แนวนอน, a = 5, c = 2 → หา b² = a² − c²`,
+        steps: [
+          `ศูนย์กลาง (0, 0), <strong>แนวนอน</strong>, a = 5, c = 2`,
+          `b<sup>2</sup> = 5<sup>2</sup> &minus; 2<sup>2</sup> = 25 &minus; 4 = 21`,
+          `สมการ: <strong>${frac('x<sup>2</sup>','25')} + ${frac('y<sup>2</sup>','21')} = 1</strong>`
+        ],
+        answer: `${frac('x<sup>2</sup>','25')} + ${frac('y<sup>2</sup>','21')} = 1`,
+        graph: { mode: 'ellipse', h: 0, k: 0, rx: 5, ry: Math.sqrt(21), label: 'หน้า 26 ข้อ 2 (บน): x²/25 + y²/21 = 1' }
+      },
+      {
+        id: 'p26-2b', page: 26, num: 'ข้อ 2 (ล่าง)', topic: 'ellipse', kind: 'compose',
+        prompt: `หาสมการวงรีเมื่อจุดยอดอยู่ที่ (0, 5) และ (0, &minus;5) โฟกัสจุดหนึ่งอยู่ที่ (0, 2)`,
+        hint: `สังเกตความต่างจากข้อบน! จุดยอดอยู่บนแกน y → แนวตั้ง เอา a² ไว้ใต้ y²`,
+        steps: [
+          `ศูนย์กลาง (0, 0), <strong>แนวตั้ง</strong>, a = 5, c = 2`,
+          `b<sup>2</sup> = 25 &minus; 4 = 21`,
+          `สมการ: <strong>${frac('y<sup>2</sup>','25')} + ${frac('x<sup>2</sup>','21')} = 1</strong>`
+        ],
+        answer: `${frac('y<sup>2</sup>','25')} + ${frac('x<sup>2</sup>','21')} = 1`,
+        graph: { mode: 'ellipse', h: 0, k: 0, rx: Math.sqrt(21), ry: 5, label: 'หน้า 26 ข้อ 2 (ล่าง): y²/25 + x²/21 = 1' }
+      },
+      // ELLIPSE p.28
+      {
+        id: 'p28-651', page: 28, num: 'ข้อ 65.1', topic: 'ellipse', kind: 'decompose',
+        prompt: `หาจุดศูนย์กลาง โฟกัส จุดยอด ความยาวแกนเอก แกนโท ผลบวกคงตัว และความเยื้องศูนย์กลางของ: <span class="math-eq"><strong>${frac('(x &minus; 3)<sup>2</sup>','8<sup>2</sup>')} + ${frac('(y &minus; 5)<sup>2</sup>','10<sup>2</sup>')} = 1</strong></span>`,
+        hint: `10² อยู่ใต้ y → แนวตั้ง! เวลาหาจุดยอดและโฟกัสให้บวก/ลบที่ค่า k (ตัวหลัง)`,
+        steps: [
+          `ศูนย์กลาง <strong>(3, 5)</strong>, ตัวหารใต้ y ใหญ่กว่า &rArr; <strong>แนวตั้ง</strong>`,
+          `a = 10, b = 8 &rArr; c = ${sq('100 &minus; 64')} = ${sq('36')} = 6`,
+          `โฟกัส: (3, 5 + 6) = <strong>(3, 11)</strong> และ (3, 5 &minus; 6) = <strong>(3, &minus;1)</strong>`,
+          `จุดยอด: (3, 5 + 10) = <strong>(3, 15)</strong> และ (3, 5 &minus; 10) = <strong>(3, &minus;5)</strong>`,
+          `แกนเอก = 2a = <strong>20</strong> | แกนโท = 2b = <strong>16</strong> | ผลบวกคงตัว = <strong>20</strong> | e = ${frac('6','10')} = <strong>0.6</strong>`
+        ],
+        answer: `C(3,5) • F(3,11),(3,&minus;1) • V(3,15),(3,&minus;5) • แกนเอก 20 • แกนโท 16 • ผลบวกคงตัว 20 • e = 0.6`,
+        graph: { mode: 'ellipse', h: 3, k: 5, rx: 8, ry: 10, label: 'หน้า 28 ข้อ 65.1: (x−3)²/64 + (y−5)²/100 = 1' }
+      },
+      {
+        id: 'p28-652', page: 28, num: 'ข้อ 65.2', topic: 'ellipse', kind: 'decompose',
+        prompt: `หาส่วนประกอบทั้งหมดของ: <span class="math-eq"><strong>${frac('x<sup>2</sup>','25')} + ${frac('(y + 7)<sup>2</sup>','16')} = 1</strong></span>`,
+        hint: `25 อยู่ใต้ x → แนวนอน! ศูนย์กลาง (0, −7) อย่าลืมกลับเครื่องหมาย +7 เป็น −7`,
+        steps: [
+          `ศูนย์กลาง <strong>(0, &minus;7)</strong>, <strong>แนวนอน</strong>`,
+          `a = 5, b = 4 &rArr; c = ${sq('25 &minus; 16')} = 3`,
+          `โฟกัส: <strong>(3, &minus;7)</strong> และ <strong>(&minus;3, &minus;7)</strong>`,
+          `จุดยอด: <strong>(5, &minus;7)</strong> และ <strong>(&minus;5, &minus;7)</strong>`,
+          `แกนเอก = <strong>10</strong> | แกนโท = <strong>8</strong> | ผลบวกคงตัว = <strong>10</strong> | e = ${frac('3','5')} = <strong>0.6</strong>`
+        ],
+        answer: `C(0,&minus;7) • F(&plusmn;3,&minus;7) • V(&plusmn;5,&minus;7) • แกนเอก 10 • แกนโท 8 • ผลบวกคงตัว 10 • e = 0.6`,
+        graph: { mode: 'ellipse', h: 0, k: -7, rx: 5, ry: 4, label: 'หน้า 28 ข้อ 65.2: x²/25 + (y+7)²/16 = 1' }
+      },
+      // ELLIPSE p.29
+      {
+        id: 'p29-661', page: 29, num: 'ข้อ 66.1', topic: 'ellipse', kind: 'decompose',
+        prompt: `หาส่วนประกอบทั้งหมดของ: <span class="math-eq"><strong>9x<sup>2</sup> + y<sup>2</sup> &minus; 18x &minus; 6y + 9 = 0</strong></span>`,
+        hint: `ดึง 9 ออกจากพจน์ x ก่อน: 9(x² − 2x) + (y² − 6y) = −9 แล้วเติมกำลังสองสมบูรณ์ (ระวังฝั่งขวาต้องบวก 9×1 ไม่ใช่ 1!)`,
+        steps: [
+          `จัดกลุ่ม: 9(x<sup>2</sup> &minus; 2x) + (y<sup>2</sup> &minus; 6y) = &minus;9`,
+          `เติมกำลังสองสมบูรณ์: 9(x<sup>2</sup> &minus; 2x + 1) + (y<sup>2</sup> &minus; 6y + 9) = &minus;9 + <strong>9</strong> + <strong>9</strong>`,
+          `9(x &minus; 1)<sup>2</sup> + (y &minus; 3)<sup>2</sup> = 9 &rArr; หาร 9: <strong>${frac('(x &minus; 1)<sup>2</sup>','1')} + ${frac('(y &minus; 3)<sup>2</sup>','9')} = 1</strong>`,
+          `แนวตั้ง: ศูนย์กลาง <strong>(1, 3)</strong>, a = 3, b = 1, c = ${sq('9 &minus; 1')} = <strong>2${sq('2')}</strong>`,
+          `โฟกัส: (1, 3 &plusmn; 2${sq('2')}) | จุดยอด: (1, 6), (1, 0) | แกนเอก 6 | แกนโท 2 | e = ${frac('2'+sq('2'), '3')}`
+        ],
+        shortcut: `A = 9, C = 1, D = &minus;18, E = &minus;6, F = 9<br/>ศูนย์กลาง: h = &minus;(&minus;18)/18 = <strong>1</strong>, k = &minus;(&minus;6)/2 = <strong>3</strong><br/>ค่าฝั่งขวา K = A·h<sup>2</sup> + C·k<sup>2</sup> &minus; F = 9(1) + 1(9) &minus; 9 = <strong>9</strong><br/>ได้ตัวหารใต้ x = K/A = 9/9 = 1, ใต้ y = K/C = 9/1 = 9 &rArr; a = 3, b = 1`,
+        answer: `C(1,3) • F(1, 3&plusmn;2${sq('2')}) • V(1,6),(1,0) • แกนเอก 6 • แกนโท 2 • e = ${frac('2'+sq('2'), '3')}`,
+        graph: { mode: 'ellipse', h: 1, k: 3, rx: 1, ry: 3, label: 'หน้า 29 ข้อ 66.1: (x−1)²/1 + (y−3)²/9 = 1' }
+      },
+      {
+        id: 'p29-662', page: 29, num: 'ข้อ 66.2', topic: 'ellipse', kind: 'decompose',
+        prompt: `หาส่วนประกอบทั้งหมดของ: <span class="math-eq"><strong>4x<sup>2</sup> + 9y<sup>2</sup> &minus; 48x &minus; 72y + 144 = 0</strong></span>`,
+        hint: `ดึง 4 หน้า x และดึง 9 หน้า y → 4(x² − 12x) + 9(y² − 8y) = −144`,
+        steps: [
+          `ดึงตัวร่วม: 4(x<sup>2</sup> &minus; 12x) + 9(y<sup>2</sup> &minus; 8y) = &minus;144`,
+          `เติมกำลังสองสมบูรณ์: 4(x<sup>2</sup> &minus; 12x + 36) + 9(y<sup>2</sup> &minus; 8y + 16) = &minus;144 + <strong>144</strong> + <strong>144</strong>`,
+          `4(x &minus; 6)<sup>2</sup> + 9(y &minus; 4)<sup>2</sup> = 144 &rArr; หาร 144: <strong>${frac('(x &minus; 6)<sup>2</sup>','36')} + ${frac('(y &minus; 4)<sup>2</sup>','16')} = 1</strong>`,
+          `แนวนอน: ศูนย์กลาง <strong>(6, 4)</strong>, a = 6, b = 4, c = ${sq('36 &minus; 16')} = <strong>2${sq('5')}</strong>`,
+          `โฟกัส: (6 &plusmn; 2${sq('5')}, 4) | จุดยอด: (12, 4), (0, 4) | แกนเอก 12 | แกนโท 8 | e = ${frac('2'+sq('5'), '6')} = ${frac(sq('5'),'3')}`
+        ],
+        shortcut: `A = 4, C = 9, D = &minus;48, E = &minus;72, F = 144<br/>ศูนย์กลาง: h = 48/8 = <strong>6</strong>, k = 72/18 = <strong>4</strong><br/>K = 4(36) + 9(16) &minus; 144 = <strong>144</strong><br/>ใต้ x = 144/4 = 36 (a=6), ใต้ y = 144/9 = 16 (b=4)`,
+        answer: `C(6,4) • F(6&plusmn;2${sq('5')}, 4) • V(12,4),(0,4) • แกนเอก 12 • แกนโท 8 • e = ${frac(sq('5'),'3')}`,
+        graph: { mode: 'ellipse', h: 6, k: 4, rx: 6, ry: 4, label: 'หน้า 29 ข้อ 66.2: (x−6)²/36 + (y−4)²/16 = 1' }
+      },
+      // ELLIPSE p.30
+      {
+        id: 'p30-1', page: 30, num: 'ข้อ 1', topic: 'ellipse', kind: 'compose',
+        prompt: `จงหาสมการวงรีเมื่อโฟกัสหนึ่ง (&minus;8, 1), แกนโทยาว 4 หน่วย, จุดศูนย์กลางคือ (0, 1)`,
+        hint: `สังเกตค่า y ของโฟกัสและศูนย์กลางเท่ากัน (= 1) → แนวนอน! หา c จากระยะห่าง (0,1) ถึง (−8,1)`,
+        steps: [
+          `โฟกัส (&minus;8, 1) กับศูนย์กลาง (0, 1) มี y เท่ากัน &rArr; <strong>แนวนอน</strong>`,
+          `c = |0 &minus; (&minus;8)| = 8, &nbsp; แกนโท 2b = 4 &rArr; b = 2 (b<sup>2</sup> = 4)`,
+          `a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> = 4 + 64 = 68`,
+          `รูปมาตรฐาน: <strong>${frac('x<sup>2</sup>','68')} + ${frac('(y &minus; 1)<sup>2</sup>','4')} = 1</strong>`,
+          `คูณ 68 เป็นรูปทั่วไป: x<sup>2</sup> + 17(y<sup>2</sup> &minus; 2y + 1) = 68 &rArr; <strong>x<sup>2</sup> + 17y<sup>2</sup> &minus; 34y &minus; 51 = 0</strong>`
+        ],
+        answer: `${frac('x<sup>2</sup>','68')} + ${frac('(y &minus; 1)<sup>2</sup>','4')} = 1 &nbsp;(รูปทั่วไป: x<sup>2</sup> + 17y<sup>2</sup> &minus; 34y &minus; 51 = 0)`,
+        graph: { mode: 'ellipse', h: 0, k: 1, rx: Math.sqrt(68), ry: 2, label: 'หน้า 30 ข้อ 1: x²/68 + (y−1)²/4 = 1' }
+      },
+      {
+        id: 'p30-2', page: 30, num: 'ข้อ 2', topic: 'ellipse', kind: 'compose',
+        prompt: `จงหาสมการวงรีเมื่อโฟกัสอยู่ที่ (0, 2) และ (0, &minus;2), ผลบวกคงตัวเท่ากับ 6`,
+        hint: `โฟกัสอยู่บนแกน y → แนวตั้ง! ผลบวกคงตัว 2a = 6 → a = 3`,
+        steps: [
+          `จุดกึ่งกลางโฟกัส = ศูนย์กลาง (0, 0), โฟกัสบนแกน y &rArr; <strong>แนวตั้ง</strong>`,
+          `c = 2, &nbsp; 2a = 6 &rArr; a = 3 &rArr; b<sup>2</sup> = 9 &minus; 4 = 5`,
+          `รูปมาตรฐาน: <strong>${frac('y<sup>2</sup>','9')} + ${frac('x<sup>2</sup>','5')} = 1</strong>`,
+          `รูปทั่วไป: <strong>9x<sup>2</sup> + 5y<sup>2</sup> &minus; 45 = 0</strong>`
+        ],
+        answer: `${frac('y<sup>2</sup>','9')} + ${frac('x<sup>2</sup>','5')} = 1 &nbsp;(รูปทั่วไป: 9x<sup>2</sup> + 5y<sup>2</sup> &minus; 45 = 0)`,
+        graph: { mode: 'ellipse', h: 0, k: 0, rx: Math.sqrt(5), ry: 3, label: 'หน้า 30 ข้อ 2: y²/9 + x²/5 = 1' }
+      },
+      // ELLIPSE p.31
+      {
+        id: 'p31-68', page: 31, num: 'ข้อ 68', topic: 'ellipse', kind: 'compose',
+        prompt: `จงหาสมการวงรีที่มีจุดยอดเป็น (&minus;5, 0) และ (5, 0) และโฟกัสหนึ่ง (2, 0)`,
+        hint: `จุดยอดและโฟกัสอยู่บนแกน x → แนวนอน, a = 5, c = 2`,
+        steps: [
+          `ศูนย์กลาง (0, 0), <strong>แนวนอน</strong>, a = 5, c = 2`,
+          `b<sup>2</sup> = 25 &minus; 4 = 21`,
+          `รูปมาตรฐาน: <strong>${frac('x<sup>2</sup>','25')} + ${frac('y<sup>2</sup>','21')} = 1</strong>`,
+          `รูปทั่วไป: <strong>21x<sup>2</sup> + 25y<sup>2</sup> &minus; 525 = 0</strong>`
+        ],
+        answer: `${frac('x<sup>2</sup>','25')} + ${frac('y<sup>2</sup>','21')} = 1 &nbsp;(รูปทั่วไป: 21x<sup>2</sup> + 25y<sup>2</sup> &minus; 525 = 0)`,
+        graph: { mode: 'ellipse', h: 0, k: 0, rx: 5, ry: Math.sqrt(21), label: 'หน้า 31 ข้อ 68: x²/25 + y²/21 = 1' }
+      },
+      {
+        id: 'p31-69', page: 31, num: 'ข้อ 69', topic: 'ellipse', kind: 'compose',
+        prompt: `จงหาสมการวงรีซึ่งกราฟตัดแกน x ที่จุด (&minus;4, 0), (4, 0) และตัดแกน y ที่จุด (0, 2), (0, &minus;2)`,
+        hint: `ระยะจากจุดศูนย์กลางไปตามแกน x คือ 4 และตามแกน y คือ 2 → 4 > 2 ดังนั้นแนวนอน a = 4, b = 2`,
+        steps: [
+          `จุดตัดสมมาตรรอบ (0, 0) &rArr; ศูนย์กลาง (0, 0)`,
+          `ยาวตามแกน x = 4 หน่วย, ยาวตามแกน y = 2 หน่วย &rArr; <strong>แนวนอน</strong>, a = 4, b = 2`,
+          `รูปมาตรฐาน: <strong>${frac('x<sup>2</sup>','16')} + ${frac('y<sup>2</sup>','4')} = 1</strong>`,
+          `คูณ 16 เป็นรูปทั่วไป: <strong>x<sup>2</sup> + 4y<sup>2</sup> &minus; 16 = 0</strong>`
+        ],
+        answer: `${frac('x<sup>2</sup>','16')} + ${frac('y<sup>2</sup>','4')} = 1 &nbsp;(รูปทั่วไป: x<sup>2</sup> + 4y<sup>2</sup> &minus; 16 = 0)`,
+        graph: { mode: 'ellipse', h: 0, k: 0, rx: 4, ry: 2, label: 'หน้า 31 ข้อ 69: x²/16 + y²/4 = 1' }
+      }
+    ];
+
+    // =========================================================
+    // QUIZ BANK (12 QUESTIONS)
+    // =========================================================
+    const QUIZ_BANK = [
+      {
+        topic: 'circle',
+        q: `จุดศูนย์กลางและรัศมีของวงกลม <span class="math-eq"><strong>(x + 3)<sup>2</sup> + (y &minus; 5)<sup>2</sup> = 18</strong></span> คือข้อใด?`,
+        opts: [`ศูนย์กลาง (3, &minus;5), r = 18`, `ศูนย์กลาง (&minus;3, 5), r = 3${sq('2')}`, `ศูนย์กลาง (&minus;3, 5), r = 9`, `ศูนย์กลาง (3, 5), r = 3${sq('2')}`],
+        ans: 1,
+        exp: `ในวงเล็บ (x + 3) = (x &minus; (&minus;3)) จึงได้ h = &minus;3, k = 5 และ r = ${sq('18')} = 3${sq('2')}`
+      },
+      {
+        topic: 'circle',
+        q: `สมการ <span class="math-eq"><strong>2x<sup>2</sup> + 2y<sup>2</sup> &minus; 12x + 8y + 18 = 0</strong></span> มีจุดศูนย์กลางและรัศมีเท่าใด?`,
+        opts: [`ศูนย์กลาง (6, &minus;4), r = ${sq('34')}`, `ศูนย์กลาง (&minus;3, 2), r = 2`, `ศูนย์กลาง (3, &minus;2), r = 2`, `ศูนย์กลาง (3, &minus;2), r = 4`],
+        ans: 2,
+        exp: `ต้องหาร 2 ทั้งสมการก่อน! ได้ x² + y² &minus; 6x + 4y + 9 = 0 &rarr; ศูนย์กลาง (3, &minus;2) และ r = ${sq('9 + 4 &minus; 9')} = 2`
+      },
+      {
+        topic: 'circle',
+        q: `ข้อใดต่อไปนี้ <strong>ไม่เกิดกราฟ</strong> ในระบบจำนวนจริง?`,
+        opts: [`x<sup>2</sup> + y<sup>2</sup> &minus; 4x + 2y + 1 = 0`, `x<sup>2</sup> + y<sup>2</sup> &minus; 4x + 2y + 5 = 0`, `x<sup>2</sup> + y<sup>2</sup> &minus; 4x + 2y + 6 = 0`, `x<sup>2</sup> + y<sup>2</sup> &minus; 4x + 2y &minus; 6 = 0`],
+        ans: 2,
+        exp: `ศูนย์กลางคือ (2, &minus;1) ดังนั้น h² + k² &minus; F = 5 &minus; F เมื่อ F = 6 จะได้ &minus;1 &lt; 0 จึงไม่เกิดกราฟ (ส่วน F = 5 จะได้จุดเดียว)`
+      },
+      {
+        topic: 'circle',
+        q: `วงกลมที่มีจุดปลายเส้นผ่านศูนย์กลางอยู่ที่ (2, &minus;4) และ (6, 2) มีจุดศูนย์กลางและรัศมีเท่าใด?`,
+        opts: [`ศูนย์กลาง (4, &minus;1), r = ${sq('13')}`, `ศูนย์กลาง (4, &minus;1), r = 2${sq('13')}`, `ศูนย์กลาง (4, 1), r = ${sq('13')}`, `ศูนย์กลาง (8, &minus;2), r = ${sq('13')}`],
+        ans: 0,
+        exp: `จุดกึ่งกลาง = ((2+6)/2, (&minus;4+2)/2) = (4, &minus;1) ระยะถึง (6,2) คือ r = ${sq('2<sup>2</sup> + 3<sup>2</sup>')} = ${sq('13')}`
+      },
+      {
+        topic: 'circle',
+        q: `วงกลมมีจุดศูนย์กลาง (&minus;2, 3) และเส้นรอบวงยาว 10&pi; หน่วย มีสมการคือข้อใด?`,
+        opts: [`(x + 2)<sup>2</sup> + (y &minus; 3)<sup>2</sup> = 10`, `(x + 2)<sup>2</sup> + (y &minus; 3)<sup>2</sup> = 25`, `(x &minus; 2)<sup>2</sup> + (y + 3)<sup>2</sup> = 25`, `(x + 2)<sup>2</sup> + (y &minus; 3)<sup>2</sup> = 100`],
+        ans: 1,
+        exp: `2&pi;r = 10&pi; &rArr; r = 5 ดังนั้น r² = 25 และแทน h = &minus;2, k = 3 ได้ (x + 2)² + (y &minus; 3)² = 25`
+      },
+      {
+        topic: 'circle',
+        q: `สมการ <span class="math-eq"><strong>x<sup>2</sup> + y<sup>2</sup> &minus; 8x + 6y + 25 = 0</strong></span> มีกราฟเป็นรูปใด?`,
+        opts: [`วงกลมรัศมี 5 หน่วย`, `วงกลมรัศมี 25 หน่วย`, `จุดเพียงจุดเดียวที่ (4, &minus;3)`, `ไม่เกิดกราฟ`],
+        ans: 2,
+        exp: `h = 4, k = &minus;3 &rArr; r² = 16 + 9 &minus; 25 = 0 กราฟจึงเป็นจุดเดียวคือ (4, &minus;3)`
+      },
+      {
+        topic: 'ellipse',
+        q: `วงรี <span class="math-eq"><strong>${frac('(x &minus; 1)<sup>2</sup>','9')} + ${frac('(y + 2)<sup>2</sup>','25')} = 1</strong></span> มีจุดโฟกัสอยู่ที่ใด?`,
+        opts: [`(5, &minus;2) และ (&minus;3, &minus;2)`, `(1, 2) และ (1, &minus;6)`, `(1, 3) และ (1, &minus;7)`, `(4, &minus;2) และ (&minus;2, &minus;2)`],
+        ans: 1,
+        exp: `25 อยู่ใต้ y จึงเป็นวงรี<strong>แนวตั้ง</strong> ศูนย์กลาง (1, &minus;2), a = 5, b = 3 &rArr; c = 4 โฟกัสอยู่ที่ (1, &minus;2 &plusmn; 4) = (1, 2) และ (1, &minus;6)`
+      },
+      {
+        topic: 'ellipse',
+        q: `ความยาวเส้นลาตัสเรกตัมของวงรี <span class="math-eq"><strong>${frac('x<sup>2</sup>','25')} + ${frac('y<sup>2</sup>','16')} = 1</strong></span> เท่ากับข้อใด?`,
+        opts: [`${frac('16','5')}`, `${frac('32','5')}`, `${frac('25','4')}`, `${frac('50','4')}`],
+        ans: 1,
+        exp: `a = 5, b = 4 (b² = 16) จากสูตรความยาวลาตัสเรกตัม = 2b²/a = 2(16)/5 = 32/5`
+      },
+      {
+        topic: 'ellipse',
+        q: `วงรีใดมี <strong>ความรีมากที่สุด</strong> (แบนยาวที่สุด)?`,
+        opts: [`วงรีที่มีความเยื้องศูนย์กลาง e = 0.15`, `วงรีที่มีความเยื้องศูนย์กลาง e = 0.50`, `วงรีที่มีความเยื้องศูนย์กลาง e = 0.88`, `เท่ากันทุกวงเพราะเป็นวงรีเหมือนกัน`],
+        ans: 2,
+        exp: `ยิ่ง e = c/a เข้าใกล้ 1 วงรีจะยิ่งรีมาก (แบนมาก) ส่วนถ้า e เข้าใกล้ 0 จะเกือบกลม`
+      },
+      {
+        topic: 'ellipse',
+        q: `วงรีมีโฟกัสที่ (&minus;4, 0) และ (4, 0) และผลบวกของระยะทางจากจุดใดๆ ไปยังโฟกัสทั้งสองเท่ากับ 10 สมการคือข้อใด?`,
+        opts: [`${frac('x<sup>2</sup>','25')} + ${frac('y<sup>2</sup>','9')} = 1`, `${frac('x<sup>2</sup>','100')} + ${frac('y<sup>2</sup>','84')} = 1`, `${frac('x<sup>2</sup>','9')} + ${frac('y<sup>2</sup>','25')} = 1`, `${frac('x<sup>2</sup>','25')} + ${frac('y<sup>2</sup>','16')} = 1`],
+        ans: 0,
+        exp: `ผลบวกคงตัว = 2a = 10 &rArr; a = 5, c = 4 &rArr; b² = 25 &minus; 16 = 9 และโฟกัสอยู่บนแกน x จึงได้ x²/25 + y²/9 = 1`
+      },
+      {
+        topic: 'ellipse',
+        q: `จุดศูนย์กลางของวงรี <span class="math-eq"><strong>4x<sup>2</sup> + 9y<sup>2</sup> &minus; 24x + 36y + 36 = 0</strong></span> คือข้อใด?`,
+        opts: [`(12, &minus;18)`, `(3, &minus;2)`, `(&minus;3, 2)`, `(6, &minus;4)`],
+        ans: 1,
+        exp: `ใช้สูตรลัด h = &minus;D/(2A) = 24/(2&times;4) = 3 และ k = &minus;E/(2C) = &minus;36/(2&times;9) = &minus;2`
+      },
+      {
+        topic: 'ellipse',
+        q: `วงรีมีจุดศูนย์กลาง (0, 2), โฟกัสหนึ่งที่ (0, 5) และแกนโทยาว 8 หน่วย ค่า a² เท่ากับเท่าใด?`,
+        opts: [`7`, `25`, `73`, `16`],
+        ans: 1,
+        exp: `c = |5 &minus; 2| = 3, แกนโท 2b = 8 &rArr; b = 4 เนื่องจาก a ยาวสุดเสมอจะได้ a² = b² + c² = 16 + 9 = 25`
+      }
+    ];
+
+    // =========================================================
+    // STATE & NAVIGATION
+    // =========================================================
+    let currentTab = 'theory';
+    let currentFilter = 'all';
+    let allSolutionsOpen = false;
+    let mastered = new Set();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('conic_web_mastered_v1') || '[]');
+      if (Array.isArray(saved)) mastered = new Set(saved);
+    } catch (_) {}
+
+    function saveMastered() {
+      try { localStorage.setItem('conic_web_mastered_v1', JSON.stringify([...mastered])); } catch (_) {}
+      updateMasteryUI();
+    }
+
+    function updateMasteryUI() {
+      const count = mastered.size;
+      const total = PROBLEMS.length;
+      document.getElementById('mastery-text').textContent = `${count} / ${total}`;
+      document.getElementById('mastery-bar').style.width = `${Math.round((count / total) * 100)}%`;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'lab') requestAnimationFrame(() => drawGraph());
+      else stopAnimateP();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function scrollToEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================
+    // GRAPH LAB ENGINE + ANIMATION
+    // =========================================================
+    const labState = { mode: 'circle', h: 2, k: 3, r: 2, rx: 5, ry: 3, theta: 55 };
+    let animId = null;
+
+    const LAB_PRESETS = {
+      circle: [
+        { label: 'หน้า 19 ข้อ 3.1', h: 2, k: 3, r: 2 },
+        { label: 'หน้า 20 ข้อ 1', h: 3, k: -2, r: 4 },
+        { label: 'หน้า 20 ข้อ 2', h: -5, k: -12, r: 10 },
+        { label: 'หน้า 23 ข้อ 4.1', h: 1.5, k: 3.5, r: Math.sqrt(34)/2 }
+      ],
+      ellipse: [
+        { label: 'หน้า 25 ข้อ 1 (นอน)', h: 0, k: 0, rx: 4, ry: 3 },
+        { label: 'หน้า 25 ข้อ 2 (ตั้ง)', h: 0, k: 0, rx: 3, ry: 5 },
+        { label: 'หน้า 28 ข้อ 65.1 (ตั้ง)', h: 3, k: 5, rx: 8, ry: 10 },
+        { label: 'หน้า 29 ข้อ 66.2 (นอน)', h: 6, k: 4, rx: 6, ry: 4 },
+        { label: 'หน้า 30 ข้อ 1 (นอน)', h: 0, k: 1, rx: Math.sqrt(68), ry: 2 }
+      ]
+    };
+
+    function stopAnimateP() {
+      if (animId !== null) {
+        cancelAnimationFrame(animId);
+        animId = null;
+        const btn = document.getElementById('btn-play-p');
+        if (btn) btn.textContent = '▶ หมุนจุด P';
+      }
+    }
+
+    function toggleAnimateP() {
+      if (animId !== null) {
+        stopAnimateP();
+        return;
+      }
+      const btn = document.getElementById('btn-play-p');
+      if (btn) btn.textContent = '⏸ หยุดหมุน';
+      function step() {
+        labState.theta = (labState.theta + 0.8) % 360;
+        document.getElementById('slider-theta').value = labState.theta;
+        drawGraph();
+        animId = requestAnimationFrame(step);
+      }
+      animId = requestAnimationFrame(step);
+    }
+
+    function setLabMode(mode) {
+      labState.mode = mode;
+      const isCircle = mode === 'circle';
+      if (isCircle) stopAnimateP();
+      document.getElementById('lab-mode-circle').className = isCircle ? 'btn btn-primary' : 'btn';
+      document.getElementById('lab-mode-ellipse').className = !isCircle ? 'btn btn-primary' : 'btn';
+      document.getElementById('ctrl-r').classList.toggle('hidden', !isCircle);
+      document.getElementById('ctrl-rx').classList.toggle('hidden', isCircle);
+      document.getElementById('ctrl-ry').classList.toggle('hidden', isCircle);
+      document.getElementById('ellipse-p-control').classList.toggle('hidden', isCircle);
+
+      document.getElementById('lab-presets').innerHTML = LAB_PRESETS[mode].map((p, i) =>
+        `<button class="btn" style="padding:5px 10px;font-size:12px;" onclick="applyPreset(${i})">${p.label}</button>`
+      ).join('');
+
+      syncSlidersFromState();
+      drawGraph();
+    }
+
+    function applyPreset(idx) {
+      const p = LAB_PRESETS[labState.mode][idx];
+      if (!p) return;
+      if (labState.mode === 'circle') openLabPreset('circle', p.h, p.k, p.r, p.r, p.label);
+      else openLabPreset('ellipse', p.h, p.k, p.rx, p.ry, p.label);
+    }
+
+    function openLabPreset(mode, h, k, rxOrR, ry, label) {
+      labState.mode = mode;
+      labState.h = h;
+      labState.k = k;
+      if (mode === 'circle') labState.r = rxOrR;
+      else { labState.rx = rxOrR; labState.ry = ry; }
+      document.getElementById('lab-preset-label').textContent = label || 'กำลังดูกราฟที่เลือก';
+      switchTab('lab');
+      setLabMode(mode);
+    }
+
+    function syncSlidersFromState() {
+      document.getElementById('slider-h').value = labState.h;
+      document.getElementById('slider-k').value = labState.k;
+      document.getElementById('slider-r').value = labState.r;
+      document.getElementById('slider-rx').value = labState.rx;
+      document.getElementById('slider-ry').value = labState.ry;
+      document.getElementById('slider-theta').value = labState.theta;
+      document.getElementById('val-h').textContent = fmtNum(labState.h);
+      document.getElementById('val-k').textContent = fmtNum(labState.k);
+      document.getElementById('val-r').textContent = fmtNum(labState.r);
+      document.getElementById('val-rx').textContent = fmtNum(labState.rx);
+      document.getElementById('val-ry').textContent = fmtNum(labState.ry);
+    }
+
+    ['h', 'k', 'r', 'rx', 'ry', 'theta'].forEach(key => {
+      document.getElementById(`slider-${key}`).addEventListener('input', (e) => {
+        labState[key] = parseFloat(e.target.value);
+        if (key !== 'theta') {
+          document.getElementById(`val-${key}`).textContent = fmtNum(labState[key]);
+          document.getElementById('lab-preset-label').textContent = 'ปรับค่าเองแบบเรียลไทม์';
+        }
+        drawGraph();
+      });
+    });
+
+    function getThemeColors() {
+      const s = getComputedStyle(document.documentElement);
+      const get = (v) => s.getPropertyValue(v).trim();
+      return {
+        fg: get('--fg'), muted: get('--muted'), border: get('--border'),
+        primary: get('--primary'), circle: get('--circle'), ellipse: get('--ellipse'),
+        err: get('--error'), warn: get('--warning')
+      };
+    }
+
+    function drawGraph() {
+      const canvas = document.getElementById('conic-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = rect.height;
+      const col = getThemeColors();
+      ctx.clearRect(0, 0, W, H);
+
+      const { mode, h, k, r, rx, ry, theta } = labState;
+      const spanX = mode === 'circle' ? r : rx;
+      const spanY = mode === 'circle' ? r : ry;
+      const pad = Math.max(2, Math.max(spanX, spanY) * 0.35);
+      const minX = Math.min(0, h - spanX) - pad;
+      const maxX = Math.max(0, h + spanX) + pad;
+      const minY = Math.min(0, k - spanY) - pad;
+      const maxY = Math.max(0, k + spanY) + pad;
+
+      const scale = Math.min((W - 40) / (maxX - minX), (H - 40) / (maxY - minY));
+      const cxWorld = (minX + maxX) / 2;
+      const cyWorld = (minY + maxY) / 2;
+      const toX = (x) => W / 2 + (x - cxWorld) * scale;
+      const toY = (y) => H / 2 - (y - cyWorld) * scale;
+
+      const rawStep = 48 / scale;
+      const step = rawStep <= 1 ? 1 : rawStep <= 2 ? 2 : rawStep <= 5 ? 5 : 10;
+
+      // Grid
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = col.border;
+      ctx.globalAlpha = 0.5;
+      const xStart = Math.floor((cxWorld - W / (2 * scale)) / step) * step;
+      const xEnd = Math.ceil((cxWorld + W / (2 * scale)) / step) * step;
+      const yStart = Math.floor((cyWorld - H / (2 * scale)) / step) * step;
+      const yEnd = Math.ceil((cyWorld + H / (2 * scale)) / step) * step;
+
+      for (let gx = xStart; gx <= xEnd; gx += step) {
+        const px = toX(gx);
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+      }
+      for (let gy = yStart; gy <= yEnd; gy += step) {
+        const py = toY(gy);
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Axes
+      ctx.strokeStyle = col.muted;
+      ctx.lineWidth = 1.5;
+      const ox = toX(0), oy = toY(0);
+      ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
+
+      ctx.fillStyle = col.muted;
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (let gx = xStart; gx <= xEnd; gx += step) {
+        if (gx === 0) continue;
+        const px = toX(gx);
+        if (px > 18 && px < W - 18) ctx.fillText(String(gx), px, Math.min(Math.max(oy + 4, 4), H - 16));
+      }
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let gy = yStart; gy <= yEnd; gy += step) {
+        if (gy === 0) continue;
+        const py = toY(gy);
+        if (py > 14 && py < H - 14) ctx.fillText(String(gy), Math.min(Math.max(ox - 5, 24), W - 6), py);
+      }
+
+      const cpx = toX(h), cpy = toY(k);
+
+      if (mode === 'circle') {
+        const pr = r * scale;
+        ctx.beginPath();
+        ctx.arc(cpx, cpy, pr, 0, Math.PI * 2);
+        ctx.fillStyle = col.circle;
+        ctx.globalAlpha = 0.13;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = col.circle;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        const ang = Math.PI / 6;
+        const rxEnd = toX(h + r * Math.cos(ang));
+        const ryEnd = toY(k + r * Math.sin(ang));
+        ctx.beginPath(); ctx.moveTo(cpx, cpy); ctx.lineTo(rxEnd, ryEnd);
+        ctx.strokeStyle = col.primary; ctx.lineWidth = 2.2; ctx.stroke();
+
+        ctx.fillStyle = col.primary;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillText(`r = ${fmtNum(r)}`, (cpx + rxEnd) / 2, (cpy + ryEnd) / 2 - 4);
+
+        drawDot(ctx, cpx, cpy, 4.5, col.primary);
+        drawTag(ctx, `C(${fmtNum(h)}, ${fmtNum(k)})`, cpx, cpy + 15, col.fg);
+        updateLabReadoutCircle(h, k, r);
+      } else {
+        const prx = rx * scale, pry = ry * scale;
+        const horiz = rx >= ry;
+        const a = Math.max(rx, ry), b = Math.min(rx, ry);
+        const c = Math.sqrt(Math.max(0, a * a - b * b));
+
+        ctx.beginPath();
+        ctx.ellipse(cpx, cpy, prx, pry, 0, 0, Math.PI * 2);
+        ctx.fillStyle = col.ellipse;
+        ctx.globalAlpha = 0.13;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = col.ellipse;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = col.muted;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(toX(h - rx), cpy); ctx.lineTo(toX(h + rx), cpy);
+        ctx.moveTo(cpx, toY(k - ry)); ctx.lineTo(cpx, toY(k + ry));
+        ctx.stroke();
+        ctx.restore();
+
+        const f1 = horiz ? [h + c, k] : [h, k + c];
+        const f2 = horiz ? [h - c, k] : [h, k - c];
+        const v1 = horiz ? [h + a, k] : [h, k + a];
+        const v2 = horiz ? [h - a, k] : [h, k - a];
+
+        if (a > 0) {
+          const halfLR = (b * b) / a;
+          ctx.save();
+          ctx.setLineDash([3, 2]);
+          ctx.strokeStyle = col.warn;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (horiz) {
+            ctx.moveTo(toX(f1[0]), toY(k - halfLR)); ctx.lineTo(toX(f1[0]), toY(k + halfLR));
+          } else {
+            ctx.moveTo(toX(h - halfLR), toY(f1[1])); ctx.lineTo(toX(h + halfLR), toY(f1[1]));
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const rad = (theta * Math.PI) / 180;
+        const pxW = h + rx * Math.cos(rad);
+        const pyW = k + ry * Math.sin(rad);
+        const d1 = Math.hypot(pxW - f1[0], pyW - f1[1]);
+        const d2 = Math.hypot(pxW - f2[0], pyW - f2[1]);
+
+        ctx.beginPath();
+        ctx.moveTo(toX(f1[0]), toY(f1[1]));
+        ctx.lineTo(toX(pxW), toY(pyW));
+        ctx.lineTo(toX(f2[0]), toY(f2[1]));
+        ctx.strokeStyle = col.primary;
+        ctx.lineWidth = 1.9;
+        ctx.stroke();
+
+        drawDot(ctx, cpx, cpy, 4, col.fg);
+        drawDot(ctx, toX(v1[0]), toY(v1[1]), 4.2, col.ellipse);
+        drawDot(ctx, toX(v2[0]), toY(v2[1]), 4.2, col.ellipse);
+        drawDot(ctx, toX(f1[0]), toY(f1[1]), 4.2, col.err);
+        drawDot(ctx, toX(f2[0]), toY(f2[1]), 4.2, col.err);
+        drawDot(ctx, toX(pxW), toY(pyW), 5, col.primary);
+
+        drawTag(ctx, 'V', toX(v1[0]) + (horiz ? 13 : 0), toY(v1[1]) + (horiz ? 0 : -13), col.ellipse);
+        drawTag(ctx, "V'", toX(v2[0]) + (horiz ? -15 : 0), toY(v2[1]) + (horiz ? 0 : 14), col.ellipse);
+        if (c > 0.25) {
+          drawTag(ctx, 'F', toX(f1[0]) + (horiz ? 0 : 13), toY(f1[1]) + (horiz ? 14 : 0), col.err);
+          drawTag(ctx, "F'", toX(f2[0]) + (horiz ? 0 : 13), toY(f2[1]) + (horiz ? 14 : 0), col.err);
+        }
+        drawTag(ctx, 'P', toX(pxW) + 12, toY(pyW) - 10, col.primary);
+
+        document.getElementById('pf-sum-readout').textContent =
+          `PF + PF' = ${d1.toFixed(2)} + ${d2.toFixed(2)} = ${(d1 + d2).toFixed(2)} (= 2a)`;
+        updateLabReadoutEllipse(h, k, rx, ry, a, b, c, horiz);
+      }
+    }
+
+    function drawDot(ctx, x, y, rad, color) {
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+    }
+
+    function drawTag(ctx, text, x, y, color) {
+      ctx.fillStyle = color; ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y);
+    }
+
+    function updateLabReadoutCircle(h, k, r) {
+      const r2 = r * r;
+      const D = -2 * h, E = -2 * k, F = h * h + k * k - r2;
+      const std = `${fmtParen('x', h)} + ${fmtParen('y', k)} = ${fmtNum(r2)}`;
+      const gen = `x<sup>2</sup> + y<sup>2</sup>${fmtSignTerm(D, 'x')}${fmtSignTerm(E, 'y')}${fmtSignTerm(F, '')} = 0`;
+      document.getElementById('lab-readout').innerHTML = `
+        <div style="font-size:12px;color:var(--muted);">สมการมาตรฐาน</div>
+        <div class="math-eq" style="font-size:16px;font-weight:700;margin-top:2px;">${std}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);">สมการรูปทั่วไป</div>
+        <div class="math-eq" style="font-size:14.5px;font-weight:600;margin-top:2px;">${gen}</div>
+        <div class="grid-2" style="gap:8px;margin-top:12px;">
+          <div class="mini-stat"><div class="mini-stat-lbl">จุดศูนย์กลาง</div><div class="mini-stat-val">(${fmtNum(h)}, ${fmtNum(k)})</div></div>
+          <div class="mini-stat"><div class="mini-stat-lbl">รัศมี / เส้นรอบวง</div><div class="mini-stat-val">r = ${fmtNum(r)} (${fmtNum(2*r)}&pi;)</div></div>
+        </div>
+      `;
+    }
+
+    function updateLabReadoutEllipse(h, k, rx, ry, a, b, c, horiz) {
+      const rx2 = rx * rx, ry2 = ry * ry;
+      const e = a > 0 ? c / a : 0;
+      const lr = a > 0 ? (2 * b * b) / a : 0;
+      const badge = Math.abs(rx - ry) < 1e-6
+        ? `<span class="badge badge-primary">วงกลมพิเศษ (rx = ry)</span>`
+        : horiz
+          ? `<span class="badge badge-circle">แนวนอน (แกนเอก // x)</span>`
+          : `<span class="badge badge-ellipse">แนวตั้ง (แกนเอก // y)</span>`;
+
+      const std = `${frac(fmtParen('x', h), fmtNum(rx2))} + ${frac(fmtParen('y', k), fmtNum(ry2))} = 1`;
+      const vStr = horiz ? `(${fmtNum(h+a)}, ${fmtNum(k)}), (${fmtNum(h-a)}, ${fmtNum(k)})` : `(${fmtNum(h)}, ${fmtNum(k+a)}), (${fmtNum(h)}, ${fmtNum(k-a)})`;
+      const fStr = horiz ? `(${fmtNum(h+c)}, ${fmtNum(k)}), (${fmtNum(h-c)}, ${fmtNum(k)})` : `(${fmtNum(h)}, ${fmtNum(k+c)}), (${fmtNum(h)}, ${fmtNum(k-c)})`;
+      const bStr = horiz ? `(${fmtNum(h)}, ${fmtNum(k+b)}), (${fmtNum(h)}, ${fmtNum(k-b)})` : `(${fmtNum(h+b)}, ${fmtNum(k)}), (${fmtNum(h-b)}, ${fmtNum(k)})`;
+
+      document.getElementById('lab-readout').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:var(--muted);">สมการมาตรฐาน</span>
+          ${badge}
+        </div>
+        <div class="math-eq" style="font-size:16px;font-weight:700;margin-top:6px;">${std}</div>
+        <div class="mini-stat-grid">
+          <div class="mini-stat"><div class="mini-stat-lbl">a</div><div class="mini-stat-val">${fmtNum(a)}</div></div>
+          <div class="mini-stat"><div class="mini-stat-lbl">b</div><div class="mini-stat-val">${fmtNum(b)}</div></div>
+          <div class="mini-stat"><div class="mini-stat-lbl">c</div><div class="mini-stat-val">${fmtNum(c)}</div></div>
+        </div>
+        <div class="kv-list">
+          <div class="kv-row"><span>จุดยอด (V, V&prime;)</span><span>${vStr}</span></div>
+          <div class="kv-row"><span>โฟกัส (F, F&prime;)</span><span>${fStr}</span></div>
+          <div class="kv-row"><span>ปลายแกนโท (B, B&prime;)</span><span>${bStr}</span></div>
+          <div class="kv-row"><span>แกนเอก (2a) / แกนโท (2b)</span><span>${fmtNum(2*a)} / ${fmtNum(2*b)}</span></div>
+          <div class="kv-row"><span>ลาตัสเรกตัม / e (c/a)</span><span>${fmtNum(lr)} / ${e.toFixed(2)}</span></div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // PRACTICE TAB (29 PROBLEMS)
+    // =========================================================
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = btn.dataset.filter === f ? 'btn btn-primary filter-btn' : 'btn filter-btn';
+      });
+      renderProblems();
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+    });
+
+    function toggleAllSolutions() {
+      allSolutionsOpen = !allSolutionsOpen;
+      document.getElementById('toggle-all-sol').textContent = allSolutionsOpen ? 'ซ่อนเฉลยทุกข้อ' : 'เปิดเฉลยทุกข้อ';
+      renderProblems();
+    }
+
+    function toggleMastered(id) {
+      if (mastered.has(id)) mastered.delete(id);
+      else mastered.add(id);
+      saveMastered();
+      renderProblems();
+    }
+
+    function toggleBox(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function launchProblemGraph(id) {
+      const p = PROBLEMS.find(x => x.id === id);
+      if (!p || !p.graph) return;
+      const g = p.graph;
+      if (g.mode === 'circle') openLabPreset('circle', g.h, g.k, g.r, g.r, g.label);
+      else openLabPreset('ellipse', g.h, g.k, g.rx, g.ry, g.label);
+    }
+
+    function renderProblems() {
+      const q = (document.getElementById('search-prob')?.value || '').trim().toLowerCase();
+      const list = PROBLEMS.filter(p => {
+        if (currentFilter === 'circle' || currentFilter === 'ellipse') { if (p.topic !== currentFilter) return false; }
+        else if (currentFilter === 'decompose' || currentFilter === 'compose') { if (p.kind !== currentFilter) return false; }
+        else if (currentFilter === 'todo') { if (mastered.has(p.id)) return false; }
+        if (q) {
+          const hay = `หน้า ${p.page} ${p.num} ${p.prompt} ${p.topic === 'circle' ? 'วงกลม' : 'วงรี'}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('problems-container');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">ไม่พบโจทย์ที่ตรงกับเงื่อนไข หรือทำครบทุกข้อในหมวดนี้แล้ว!</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(p => {
+        const done = mastered.has(p.id);
+        const topicBadge = p.topic === 'circle'
+          ? `<span class="badge badge-circle">วงกลม</span>`
+          : `<span class="badge badge-ellipse">วงรี</span>`;
+        const kindLabel = p.kind === 'decompose' ? 'แยกชิ้นส่วน' : 'ประกอบร่าง';
+
+        return `
+          <div class="problem-card ${done ? 'done' : ''}">
+            <div class="problem-top">
+              <div class="problem-tags">
+                <span class="badge badge-neutral">หน้า ${p.page} • ${p.num}</span>
+                ${topicBadge}
+                <span style="font-size:12.5px;color:var(--muted);">${kindLabel}</span>
+              </div>
+              <button class="btn ${done ? 'btn-soft-success' : ''}" onclick="toggleMastered('${p.id}')">
+                ${done ? '✓ เข้าใจแล้ว' : '○ ติ๊กว่าเข้าใจแล้ว'}
+              </button>
+            </div>
+
+            <div class="problem-prompt">${p.prompt}</div>
+
+            <div class="problem-actions">
+              <button class="btn" onclick="toggleBox('hint-${p.id}')">💡 คำใบ้</button>
+              <button class="btn btn-soft-primary" onclick="toggleBox('sol-${p.id}')">📝 วิธีทำเต็ม &amp; เฉลย</button>
+              ${p.shortcut ? `<button class="btn btn-soft-warning" onclick="toggleBox('short-${p.id}')">⚡ วิธีลัด (กรอบลัด)</button>` : ''}
+              <button class="btn push-right" onclick="launchProblemGraph('${p.id}')">📈 ดูกราฟข้อนี้ &rarr;</button>
+            </div>
+
+            <div id="hint-${p.id}" class="callout callout-warning hidden" style="margin-top:12px;">
+              <strong style="color:var(--warning);">คำใบ้:</strong> ${p.hint}
+            </div>
+
+            <div id="sol-${p.id}" class="solution-box ${allSolutionsOpen ? '' : 'hidden'}">
+              <ol class="math-eq">${p.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+              <div class="solution-ans math-eq">คำตอบ: ${p.answer}</div>
+            </div>
+
+            ${p.shortcut ? `
+              <div id="short-${p.id}" class="callout callout-warning math-eq ${allSolutionsOpen ? '' : 'hidden'}" style="margin-top:10px;">
+                <div class="callout-title">⚡ วิธีลัด (แบบกรอบ "ลัด" ในชีต)</div>
+                ${p.shortcut}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // QUIZ ENGINE
+    // =========================================================
+    let quizList = [], quizIdx = 0, quizScore = 0, quizAnswered = false;
+
+    function startQuiz(shuffle = false) {
+      const topic = document.getElementById('quiz-topic').value;
+      quizList = QUIZ_BANK.filter(q => topic === 'all' || q.topic === topic);
+      if (shuffle) quizList = [...quizList].sort(() => Math.random() - 0.5);
+      quizIdx = 0; quizScore = 0; quizAnswered = false;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const body = document.getElementById('quiz-body');
+      const total = quizList.length;
+
+      if (quizIdx >= total) {
+        const pct = Math.round((quizScore / total) * 100);
+        document.getElementById('quiz-progress-text').textContent = `ทำครบทั้ง ${total} ข้อแล้ว!`;
+        document.getElementById('quiz-score-text').textContent = `คะแนน ${quizScore} / ${total} (${pct}%)`;
+        document.getElementById('quiz-progress-bar').style.width = '100%';
+        const msg = pct >= 85 ? 'สุดยอด! พร้อมลงสนามสอบภาคตัดกรวยแล้วครับ!'
+          : pct >= 60 ? 'ทำได้ดีเลยครับ ทวนข้อที่ผิดอีกนิดจะเป๊ะ 100%!'
+          : 'ลองย้อนไปดูแท็บ "สรุปสูตร" กับ "ห้องทดลองกราฟ" แล้วมาลองแก้มือใหม่นะครับ!';
+
+        body.innerHTML = `
+          <div class="callout ${pct >= 60 ? 'callout-success' : 'callout-warning'}" style="text-align:center;padding:28px 20px;">
+            <div style="font-size:2rem;font-weight:800;margin-bottom:6px;">${quizScore} / ${total}</div>
+            <div style="margin-bottom:16px;font-weight:600;">${msg}</div>
+            <button class="btn btn-primary" onclick="startQuiz(true)">ลองทำใหม่อีกครั้ง (สลับข้อ)</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizList[quizIdx];
+      quizAnswered = false;
+      document.getElementById('quiz-progress-text').textContent = `ข้อที่ ${quizIdx + 1} จาก ${total}`;
+      document.getElementById('quiz-score-text').textContent = `คะแนนสะสม: ${quizScore}`;
+      document.getElementById('quiz-progress-bar').style.width = `${Math.round((quizIdx / total) * 100)}%`;
+
+      const tag = item.topic === 'circle'
+        ? `<span class="badge badge-circle">วงกลม</span>`
+        : `<span class="badge badge-ellipse">วงรี</span>`;
+
+      body.innerHTML = `
+        <div>${tag}</div>
+        <div style="font-size:16.5px;font-weight:600;">${item.q}</div>
+        <div class="quiz-grid">
+          ${item.opts.map((opt, i) => `
+            <button id="qopt-${i}" class="quiz-opt math-eq" onclick="chooseQuizOpt(${i})">
+              <strong style="color:var(--muted);margin-right:6px;">${['ก.', 'ข.', 'ค.', 'ง.'][i]}</strong>${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-feedback" class="hidden"></div>
+      `;
+    }
+
+    function chooseQuizOpt(chosen) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = quizList[quizIdx];
+      const correct = chosen === item.ans;
+      if (correct) quizScore++;
+
+      item.opts.forEach((_, i) => {
+        const btn = document.getElementById(`qopt-${i}`);
+        btn.disabled = true;
+        if (i === item.ans) btn.classList.add('is-correct');
+        else if (i === chosen) btn.classList.add('is-wrong');
+        else btn.classList.add('is-dim');
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.className = `callout ${correct ? 'callout-success' : 'callout-error'}`;
+      fb.innerHTML = `
+        <div class="callout-title">${correct ? '✓ ถูกต้อง!' : '✗ ยังไม่ถูกครับ'}</div>
+        <div class="math-eq" style="margin-bottom:10px;">${item.exp}</div>
+        <button class="btn btn-primary" onclick="nextQuiz()">${quizIdx + 1 < quizList.length ? 'ข้อถัดไป &rarr;' : 'ดูผลคะแนนรวม'}</button>
+      `;
+      document.getElementById('quiz-score-text').textContent = `คะแนนสะสม: ${quizScore}`;
+    }
+
+    function nextQuiz() { quizIdx++; renderQuizQuestion(); }
+
+    // =========================================================
+    // GENERAL FORM SOLVER
+    // =========================================================
+    function fillSolver(A, C, D, E, F) {
+      document.getElementById('inp-A').value = A;
+      document.getElementById('inp-C').value = C;
+      document.getElementById('inp-D').value = D;
+      document.getElementById('inp-E').value = E;
+      document.getElementById('inp-F').value = F;
+      runSolver();
+    }
+
+    function runSolver() {
+      const A = parseFloat(document.getElementById('inp-A').value);
+      const C = parseFloat(document.getElementById('inp-C').value);
+      const D = parseFloat(document.getElementById('inp-D').value);
+      const E = parseFloat(document.getElementById('inp-E').value);
+      const F = parseFloat(document.getElementById('inp-F').value);
+      const out = document.getElementById('solver-output');
+
+      if ([A, C, D, E, F].some(v => Number.isNaN(v))) {
+        out.innerHTML = `<div class="callout callout-error">กรุณากรอกตัวเลขให้ครบทุกช่องครับ</div>`;
+        return;
+      }
+      if (A < 0 && C < 0) { fillSolver(-A, -C, -D, -E, -F); return; }
+      if (A <= 0 || C <= 0) {
+        out.innerHTML = `<div class="callout callout-warning">สมการนี้ไม่ใช่รูปวงกลมหรือวงรี (A และ C ต้องมีเครื่องหมายเดียวกันและไม่เป็น 0)</div>`;
+        return;
+      }
+
+      const h = -D / (2 * A);
+      const k = -E / (2 * C);
+      const rhs = A * h * h + C * k * k - F;
+      const isCircle = Math.abs(A - C) < 1e-9;
+
+      if (Math.abs(rhs) < 1e-9) {
+        out.innerHTML = `
+          <div class="callout callout-warning">
+            <div class="callout-title">กราฟเป็นจุดเดียว!</div>
+            <div class="math-eq">จัดรูปได้: ${fmtNum(A)}${fmtParen('x', h)} + ${fmtNum(C)}${fmtParen('y', k)} = 0</div>
+            <div>คำตอบคือจุด <strong>(${fmtNum(h)}, ${fmtNum(k)})</strong> เพียงจุดเดียว</div>
+          </div>`;
+        return;
+      }
+      if (rhs < 0) {
+        out.innerHTML = `
+          <div class="callout callout-error">
+            <div class="callout-title">ไม่เกิดกราฟในระบบจำนวนจริง!</div>
+            <div class="math-eq">จัดรูปได้: ${fmtNum(A)}${fmtParen('x', h)} + ${fmtNum(C)}${fmtParen('y', k)} = ${fmtNum(rhs)} &lt; 0</div>
+            <div>เนื่องจากผลบวกของกำลังสองไม่สามารถติดลบได้</div>
+          </div>`;
+        return;
+      }
+
+      if (isCircle) {
+        const r2 = rhs / A, r = Math.sqrt(r2);
+        out.innerHTML = `
+          <div class="callout callout-primary stack-sm">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong style="color:var(--circle);">ชนิดกราฟ: วงกลม (Circle)</strong>
+              <button class="btn btn-primary" onclick="openLabPreset('circle', ${h}, ${k}, ${r}, ${r}, 'กราฟจากเครื่องมือตรวจสมการ')">เปิดดูในห้องทดลองกราฟ &rarr;</button>
+            </div>
+            <div class="math-eq">สมการมาตรฐาน: <strong>${fmtParen('x', h)} + ${fmtParen('y', k)} = ${fmtNum(r2)}</strong></div>
+            <div class="grid-2" style="gap:8px;">
+              <div class="mini-stat"><div class="mini-stat-lbl">จุดศูนย์กลาง</div><div class="mini-stat-val">(${fmtNum(h)}, ${fmtNum(k)})</div></div>
+              <div class="mini-stat"><div class="mini-stat-lbl">รัศมี</div><div class="mini-stat-val">r = ${sq(fmtNum(r2))} &approx; ${fmtNum(r)}</div></div>
+            </div>
+          </div>`;
+      } else {
+        const rx2 = rhs / A, ry2 = rhs / C;
+        const rx = Math.sqrt(rx2), ry = Math.sqrt(ry2);
+        const horiz = rx2 >= ry2;
+        const a = Math.max(rx, ry), b = Math.min(rx, ry);
+        const c = Math.sqrt(Math.max(0, a * a - b * b));
+        const e = c / a, lr = (2 * b * b) / a;
+        const vStr = horiz ? `(${fmtNum(h+a)}, ${fmtNum(k)}) และ (${fmtNum(h-a)}, ${fmtNum(k)})` : `(${fmtNum(h)}, ${fmtNum(k+a)}) และ (${fmtNum(h)}, ${fmtNum(k-a)})`;
+        const fStr = horiz ? `(${fmtNum(h+c)}, ${fmtNum(k)}) และ (${fmtNum(h-c)}, ${fmtNum(k)})` : `(${fmtNum(h)}, ${fmtNum(k+c)}) และ (${fmtNum(h)}, ${fmtNum(k-c)})`;
+
+        out.innerHTML = `
+          <div class="callout callout-ellipse stack-sm">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong style="color:var(--ellipse);">ชนิดกราฟ: วงรี${horiz ? 'แนวนอน (แกนเอก // x)' : 'แนวตั้ง (แกนเอก // y)'}</strong>
+              <button class="btn btn-primary" onclick="openLabPreset('ellipse', ${h}, ${k}, ${rx}, ${ry}, 'กราฟจากเครื่องมือตรวจสมการ')">เปิดดูในห้องทดลองกราฟ &rarr;</button>
+            </div>
+            <div class="math-eq">
+              <div>จัดกำลังสองสมบูรณ์: ${fmtNum(A)}${fmtParen('x', h)} + ${fmtNum(C)}${fmtParen('y', k)} = ${fmtNum(rhs)}</div>
+              <div>หาร ${fmtNum(rhs)}: <strong>${frac(fmtParen('x', h), fmtNum(rx2))} + ${frac(fmtParen('y', k), fmtNum(ry2))} = 1</strong></div>
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <div class="mini-stat"><div class="mini-stat-lbl">จุดศูนย์กลาง</div><div class="mini-stat-val">(${fmtNum(h)}, ${fmtNum(k)})</div></div>
+              <div class="mini-stat"><div class="mini-stat-lbl">a / b / c</div><div class="mini-stat-val">${fmtNum(a)} / ${fmtNum(b)} / ${fmtNum(c)}</div></div>
+              <div class="mini-stat"><div class="mini-stat-lbl">จุดยอด (V, V&prime;)</div><div class="mini-stat-val" style="font-size:13.5px;">${vStr}</div></div>
+              <div class="mini-stat"><div class="mini-stat-lbl">โฟกัส (F, F&prime;)</div><div class="mini-stat-val" style="font-size:13.5px;">${fStr}</div></div>
+              <div class="mini-stat"><div class="mini-stat-lbl">แกนเอก / แกนโท</div><div class="mini-stat-val">${fmtNum(2*a)} / ${fmtNum(2*b)}</div></div>
+              <div class="mini-stat"><div class="mini-stat-lbl">ลาตัสเรกตัม / e</div><div class="mini-stat-val">${fmtNum(lr)} / ${e.toFixed(3)}</div></div>
+            </div>
+          </div>`;
+      }
+    }
+
+    // =========================================================
+    // SHORTCUT STEP-BY-STEP WALKTHROUGH
+    // =========================================================
+    const WALKTHROUGHS = [
+      {
+        title: 'วงกลม: หน้า 20 ข้อ 1',
+        eq: 'x<sup>2</sup> + y<sup>2</sup> &minus; 6x + 4y &minus; 3 = 0',
+        steps: [
+          { label: 'ขั้นที่ 0: เช็กหน้า x², y²', text: 'สัมประสิทธิ์หน้า x² และ y² เป็น <strong>1</strong> อยู่แล้ว &rarr; อ่านค่าได้ทันที: <strong>D = &minus;6, E = 4, F = &minus;3</strong>' },
+          { label: 'ขั้นที่ 1: หาศูนย์กลาง (กลับเครื่องหมายหาร 2)', text: 'h = &minus;(&minus;6)/2 = <strong>3</strong>, &nbsp; k = &minus;(4)/2 = <strong>&minus;2</strong> &rArr; ศูนย์กลางคือ <strong>(3, &minus;2)</strong>' },
+          { label: 'ขั้นที่ 2: หารัศมีด้วยสูตรลัด r = √(h² + k² − F)', text: `r = ${sq('3<sup>2</sup> + (&minus;2)<sup>2</sup> &minus; (&minus;3)')} = ${sq('9 + 4 + 3')} = ${sq('16')} = <strong>4</strong> <em>(ระวัง &minus;(&minus;3) = +3!)</em>` }
+        ]
+      },
+      {
+        title: 'วงกลมมีตัวคูณ: หน้า 21 ข้อ 2',
+        eq: '4x<sup>2</sup> + 4y<sup>2</sup> &minus; 36x &minus; 24y + 8 = 0',
+        steps: [
+          { label: 'ขั้นที่ 0: ห้ามลืมหารตัวหน้า x², y²!', text: 'เอา <strong>4</strong> หารตลอดทั้งสมการ: <strong>x<sup>2</sup> + y<sup>2</sup> &minus; 9x &minus; 6y + 2 = 0</strong> &rArr; D = &minus;9, E = &minus;6, F = 2' },
+          { label: 'ขั้นที่ 1: หาศูนย์กลาง', text: `h = &minus;(&minus;9)/2 = <strong>${frac('9','2')}</strong>, &nbsp; k = &minus;(&minus;6)/2 = <strong>3</strong> &rArr; ศูนย์กลางคือ <strong>(${frac('9','2')}, 3)</strong>` },
+          { label: 'ขั้นที่ 2: h เป็นเศษส่วน → ใช้สูตร D² + E² − 4F ง่ายกว่า!', text: `r = ${frac(sq('(&minus;9)<sup>2</sup> + (&minus;6)<sup>2</sup> &minus; 4(2)'), '2')} = ${frac(sq('81 + 36 &minus; 8'), '2')} = <strong>${frac(sq('109'), '2')}</strong>` }
+        ]
+      },
+      {
+        title: 'วงกลมปลายเส้นผ่านศูนย์กลาง: หน้า 23 ข้อ 4.1',
+        eq: 'จุดปลาย (&minus;1, 2) และ (4, 5)',
+        steps: [
+          { label: 'ขั้นที่ 1: ใส่สูตรลัด (x − x₁)(x − x₂) + (y − y₁)(y − y₂) = 0', text: 'แทน x₁ = &minus;1, x₂ = 4 และ y₁ = 2, y₂ = 5 &rarr; <strong>(x + 1)(x &minus; 4) + (y &minus; 2)(y &minus; 5) = 0</strong>' },
+          { label: 'ขั้นที่ 2: คูณกระจายทีละคู่', text: 'คู่ x: <strong>x<sup>2</sup> &minus; 3x &minus; 4</strong> &nbsp;|&nbsp; คู่ y: <strong>y<sup>2</sup> &minus; 7y + 10</strong>' },
+          { label: 'ขั้นที่ 3: รวมค่าคงตัว & เช็กคำตอบ', text: 'รวม &minus;4 + 10 = +6 ได้ <strong>x<sup>2</sup> + y<sup>2</sup> &minus; 3x &minus; 7y + 6 = 0</strong> (ลองแทน (&minus;1, 2): 1 + 4 + 3 &minus; 14 + 6 = 0 เป๊ะ!)' }
+        ]
+      },
+      {
+        title: 'วงรีแนวตั้ง: หน้า 29 ข้อ 66.1',
+        eq: '9x<sup>2</sup> + y<sup>2</sup> &minus; 18x &minus; 6y + 9 = 0',
+        steps: [
+          { label: 'ขั้นที่ 0: อ่าน A, C, D, E, F และทายทิศทางทันที', text: 'A = 9, C = 1, D = &minus;18, E = &minus;6, F = 9 • เพราะ C &lt; A (1 &lt; 9) รู้ตั้งแต่ 1 วินาทีแรกว่าเป็น <strong>วงรีแนวตั้ง!</strong>' },
+          { label: 'ขั้นที่ 1: ศูนย์กลาง h = −D/(2A), k = −E/(2C)', text: `h = &minus;${frac('&minus;18', '2(9)')} = <strong>1</strong>, &nbsp; k = &minus;${frac('&minus;6', '2(1)')} = <strong>3</strong> &rArr; <strong>C(1, 3)</strong>` },
+          { label: 'ขั้นที่ 2: หาค่าฝั่งขวา K = Ah² + Ck² − F', text: 'K = 9(1)<sup>2</sup> + 1(3)<sup>2</sup> &minus; 9 = 9 + 9 &minus; 9 = <strong>9</strong>' },
+          { label: 'ขั้นที่ 3: หาตัวหารใต้ x (= K/A) และใต้ y (= K/C)', text: `ใต้ x = 9/9 = <strong>1</strong>, ใต้ y = 9/1 = <strong>9</strong> &rArr; <strong>${frac('(x &minus; 1)<sup>2</sup>','1')} + ${frac('(y &minus; 3)<sup>2</sup>','9')} = 1</strong> &rArr; a = 3, b = 1, c = 2${sq('2')}` }
+        ]
+      },
+      {
+        title: 'วงรีแนวนอน: หน้า 29 ข้อ 66.2',
+        eq: '4x<sup>2</sup> + 9y<sup>2</sup> &minus; 48x &minus; 72y + 144 = 0',
+        steps: [
+          { label: 'ขั้นที่ 0: อ่าน A, C, D, E, F และทายทิศทางทันที', text: 'A = 4, C = 9, D = &minus;48, E = &minus;72, F = 144 • เพราะ A &lt; C (4 &lt; 9) รู้ทันทีว่าเป็น <strong>วงรีแนวนอน!</strong>' },
+          { label: 'ขั้นที่ 1: ศูนย์กลาง h = −D/(2A), k = −E/(2C)', text: `h = &minus;${frac('&minus;48', '2(4)')} = <strong>6</strong>, &nbsp; k = &minus;${frac('&minus;72', '2(9)')} = <strong>4</strong> &rArr; <strong>C(6, 4)</strong>` },
+          { label: 'ขั้นที่ 2: หาค่าฝั่งขวา K = Ah² + Ck² − F', text: 'K = 4(6)<sup>2</sup> + 9(4)<sup>2</sup> &minus; 144 = 144 + 144 &minus; 144 = <strong>144</strong>' },
+          { label: 'ขั้นที่ 3: หาตัวหารใต้ x (= K/A) และใต้ y (= K/C)', text: `ใต้ x = 144/4 = <strong>36</strong>, ใต้ y = 144/9 = <strong>16</strong> &rArr; <strong>${frac('(x &minus; 6)<sup>2</sup>','36')} + ${frac('(y &minus; 4)<sup>2</sup>','16')} = 1</strong> &rArr; a = 6, b = 4, c = 2${sq('5')}` }
+        ]
+      }
+    ];
+
+    let walkIdx = 0;
+    let walkStep = 0;
+
+    function selectWalk(idx) {
+      walkIdx = idx;
+      walkStep = 0;
+      renderWalk();
+    }
+
+    function stepWalk(delta) {
+      const max = WALKTHROUGHS[walkIdx].steps.length - 1;
+      walkStep = Math.max(0, Math.min(max, walkStep + delta));
+      renderWalk();
+    }
+
+    function revealAllWalk() {
+      walkStep = WALKTHROUGHS[walkIdx].steps.length - 1;
+      renderWalk();
+    }
+
+    function renderWalk() {
+      const tabsEl = document.getElementById('walk-tabs');
+      if (!tabsEl) return;
+      tabsEl.innerHTML = WALKTHROUGHS.map((w, i) =>
+        `<button class="btn ${i === walkIdx ? 'btn-primary' : ''}" style="font-size:12px;padding:5px 10px;" onclick="selectWalk(${i})">${w.title}</button>`
+      ).join('');
+
+      const item = WALKTHROUGHS[walkIdx];
+      document.getElementById('walk-body').innerHTML = `
+        <div class="formula-banner math-eq">${item.eq}</div>
+        <div class="stack-sm">
+          ${item.steps.map((st, i) => {
+            const cls = i === walkStep ? 'is-active' : i > walkStep ? 'is-locked' : '';
+            return `
+              <div class="step-row ${cls}">
+                <div class="step-chip">${i + 1}</div>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:2px;">${st.label}</div>
+                  <div class="math-eq" style="font-size:14.5px;">${st.text}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('walk-prev').disabled = walkStep === 0;
+      document.getElementById('walk-next').disabled = walkStep >= item.steps.length - 1;
+    }
+
+    // =========================================================
+    // INIT
+    // =========================================================
+    window.addEventListener('resize', () => { if (currentTab === 'lab') drawGraph(); });
+    initTheme();
+    updateMasteryUI();
+    switchTab('theory');
+    setLabMode('circle');
+    setFilter('all');
+    startQuiz(false);
+    runSolver();
+    renderWalk();
+  </script>
+</body>
+</html>
